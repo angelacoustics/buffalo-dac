@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pi 3 full-linear 5.1 V PSU diagrams</title>
+  <style>
+    body { margin: 0; background: #e8e8e8; font-family: Segoe UI, Arial, sans-serif; }
+    header { padding: 12px 16px; background: #1b4d1e; color: #fff; font-size: 14px; }
+    header a { color: #b8e6bc; margin-right: 12px; }
+    main { max-width: 720px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: #fff; border-radius: 8px; padding: 20px 24px; margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px; color: #1b4d1e; }
+    .card p { margin: 0 0 12px; color: #444; line-height: 1.45; }
+    .card a.btn {
+      display: inline-block; margin-right: 10px; padding: 8px 14px;
+      background: #1b4d1e; color: #fff; text-decoration: none; border-radius: 4px; font-size: 14px;
+    }
+    .card a.secondary { background: #555; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Pi 3 full-linear 5.1 V PSU</strong>
+    <a href="system-wiring.html">Buffalo system wiring</a>
+    <a href="../references/OPTIONAL-USB-INPUT.md">USB / Pi docs</a>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Option A — discrete</h2>
+      <p>Hand-wired bridge + reservoir + LM1084. Same clean single-path layout as before.</p>
+      <a class="btn" href="pi3-linear-psu-a.html">Open diagram</a>
+      <a class="btn secondary" href="pi3-linear-psu-a.svg">SVG</a>
+    </div>
+    <div class="card">
+      <h2>Option B — prefab PCB</h2>
+      <p>Same IEC / fuse / 18011; Audiophonics LT1084 (or S4-HP) board replaces the discrete regulator stage.</p>
+      <a class="btn" href="pi3-linear-psu-b.html">Open diagram</a>
+      <a class="btn secondary" href="pi3-linear-psu-b.svg">SVG</a>
+    </div>
+  </main>
+</body>
+</html>

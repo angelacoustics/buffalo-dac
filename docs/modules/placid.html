@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Placid HD-BP 2.1 — analog ±15 V</title>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Buffalo + Mercury DAC</a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../BUILD.html">Build guide</a>
+      <a href="../inputs.html">S/PDIF &amp; USB</a>
+      <a href="../reference/dip-switches.html">DIP switches</a>
+      <a href="../reference/links.html">Links</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Placid HD-BP 2.1 — analog ±15 V</h1>
+<p>← <a href="../index.html">Home</a> · <a href="../BUILD.html">Build guide</a> · <a href="mercury.html">Mercury</a></p>
+<p><strong>Role:</strong> Bipolar <strong>shunt</strong> regulator → Mercury <strong>PWRL</strong> / <strong>PWRR</strong>.<br><strong>Transformer:</strong> Amplimo <strong>28013</strong> (2×15 V).<br><strong>Target:</strong> <strong>±15.0 V</strong>; shunt ~<strong>50–60 mA</strong> per rail at idle.<br><strong>Manual:</strong> <a href="../leonvb-Placid_HD_2.1_Guide_V1.0.pdf">Leon Placid HD 2.1</a> · <a href="../onsemi-MJF122-MJF127-datasheet.pdf">onsemi MJF122/127</a></p>
+<p><img src="../placid-hd-bp-build/photos/04-pcb-top-unpopulated.jpg" alt="PCB top"></p>
+<hr>
+<h2>A vs B halves</h2>
+<table>
+<thead>
+<tr>
+<th>Half</th>
+<th>Side</th>
+<th>AC pads</th>
+<th>Rail</th>
+<th>OUT</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A</strong></td>
+<td>Right (<code>…A</code>)</td>
+<td><strong>S1A / S1B</strong></td>
+<td><strong>+15 V</strong></td>
+<td><strong>+</strong></td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Left (<code>…B</code>)</td>
+<td><strong>S2A / S2B</strong></td>
+<td><strong>−15 V</strong></td>
+<td><strong>−</strong></td>
+</tr>
+</tbody></table>
+<p><strong>GND</strong> at OUT is common. SMD op-amps are usually already fitted.</p>
+<hr>
+<h2>Critical: TO-220 polarity</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Type</th>
+<th>Designators</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MJF127</strong></td>
+<td>PNP</td>
+<td><strong>QP1</strong>, <strong>QP2</strong></td>
+</tr>
+<tr>
+<td><strong>MJF122</strong></td>
+<td>NPN</td>
+<td><strong>QN1</strong>, <strong>QN2</strong></td>
+</tr>
+</tbody></table>
+<p>Same TO-220 pinout — they physically fit either footprint. <strong>Wrong device in the wrong pads will burn R1/R2 sense resistors.</strong> Use heatsinks + thin thermal paste; bolt before soldering when the kit expects it.</p>
+<hr>
+<h2>Populate order (summary)</h2>
+<ol>
+<li>Resistors, small films, trimmers (VR1 = current, VR2 = voltage).  </li>
+<li>Thermally couple matched pairs (e.g. QN3/QN5, QP3/QP5) before soldering.  </li>
+<li>TO-220s on heatsinks.  </li>
+<li>Large electrolytics <strong>C1A/C1B</strong> last among caps — observe <strong>+</strong>.  </li>
+<li>Wire AC to <strong>S1</strong> / <strong>S2</strong>; OUT to Mercury later.</li>
+</ol>
+<p>Kit bags often omit screw terminal blocks — solder flying leads to pads or buy 5.08 mm terminals.</p>
+<hr>
+<h2>First power (no Mercury)</h2>
+<ol>
+<li>VR1 ~<strong>500 Ω</strong> on outer VR1 pads (safe CCS start).  </li>
+<li>VR2 ~<strong>1 kΩ</strong> on outer VR2 pads; trim to 15 V live.  </li>
+<li>One half at a time. Prefer <strong>isolated variac + dim-bulb</strong>.  </li>
+<li>Abort if CCS sense (<strong>TP_VIN ↔ TP_CCS</strong>) exceeds ~<strong>300 mV</strong> early in ramp.  </li>
+<li>Set ±15.0 V at OUT; adjust VR1 for ~50–60 mA shunt (TP_OUT vs TP_SHUNT: <strong>mV ≈ mA</strong>).</li>
+</ol>
+<p>Then power off before connecting Mercury.</p>
+<hr>
+<h2>Transformer colours</h2>
+<p>Datasheet: Black/Red → S1 (+ half), Orange/Yellow → S2 (− half). Some harnesses use Red/Yellow and Blue/Grey — one pair per S1/S2. Swap pairs only if OUT polarity is reversed.</p>
+<p><img src="../placid-hd-bp-build/photos/11-placid-28013-wiring.jpg" alt="Example wiring"></p>
+
+  </main>
+  <footer class="foot">
+    <p>Buffalo III SE Pro + Mercury — Twisted Pear DIY DAC build guide. Mains voltages are lethal — work safely.</p>
+    <p>Public GitHub Pages site · regenerate with <code>npm run build:pages</code></p>
+  </footer>
+</body>
+</html>

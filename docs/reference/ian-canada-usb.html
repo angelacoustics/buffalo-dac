@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USB front-end via Audiophonics (Ian Canada)</title>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Buffalo + Mercury DAC</a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../BUILD.html">Build guide</a>
+      <a href="../inputs.html">S/PDIF &amp; USB</a>
+      <a href="../reference/dip-switches.html">DIP switches</a>
+      <a href="../reference/links.html">Links</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>USB front-end via Audiophonics (Ian Canada)</h1>
+<p>← <a href="../index.html">Home</a> · <a href="../inputs.html">Inputs overview</a> · <a href="dip-switches.html">DIP switches</a></p>
+<p>For builders who want <strong>USB → isolation → reclock → Buffalo I²S</strong> with parts orderable from <strong>Audiophonics</strong>. Twisted Pear Hermes/Cronus are not sold there; Amanero modules are.</p>
+<p>Buffalo wiring is still <strong>DCK / D1 / D2 / GND</strong>. Out of scope: HDMI to an external DAC (HdmiPi).</p>
+<p><strong>Vendor PDFs (this site):</strong> <a href="../IanCanada-FifoPi-Q7-III-manual.pdf">FifoPi Q7 III</a> · <a href="../IanCanada-BridgePi-users-manual.pdf">BridgePi</a> · <a href="../Amanero-combo384-datasheet-D.pdf">Combo384 datasheet</a> · <a href="../Amanero-combo384-USB-section-schematic-B.pdf">USB schematic</a></p>
+<hr>
+<h2>What Audiophonics stocks</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Role</th>
+<th>At Audiophonics</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Amanero Combo384 / SE / 768</td>
+<td>USB → I²S / DSD</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Hermes / Cronus</td>
+<td>Isolation / reclock</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>Ian Canada <strong>BridgePi</strong></td>
+<td>Amanero ↔ HAT stack</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Ian Canada <strong>FifoPi</strong> (Q7 III, FifoPiMa)</td>
+<td>Isolation + FIFO reclock</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+<p>Shop: <a href="https://www.audiophonics.fr/en/194_amanero">Amanero</a> · <a href="https://www.audiophonics.fr/en/227_ian-canada">Ian Canada</a></p>
+<hr>
+<h2>Equivalence</h2>
+<table>
+<thead>
+<tr>
+<th>Twisted Pear</th>
+<th>Ian Canada</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Amanero</td>
+<td>Amanero + BridgePi</td>
+<td>USB → I²S</td>
+</tr>
+<tr>
+<td>Hermes</td>
+<td>FifoPi isolator</td>
+<td>Galvanic isolation</td>
+</tr>
+<tr>
+<td>Cronus</td>
+<td>FifoPi FIFO/reclock</td>
+<td>Reclocking</td>
+</tr>
+</tbody></table>
+<p>Do <strong>not</strong> use Cronus-style Amanero <strong>slave</strong> firmware on this path. Leave FifoPi <strong>MCLK</strong> off the Buffalo for first bring-up; keep the on-board Crystek.</p>
+<div class="mermaid">flowchart TB
+  PC[Computer USB]
+  AM[Amanero]
+  BR[BridgePi]
+  FP[FifoPi Q7 III]
+  BUF[Buffalo DCK D1 D2 GND]
+  PC --> AM
+  AM --> BR
+  BR --> FP
+  FP -->|short I2S| BUF
+</div>
+<p><strong>Primary:</strong> FifoPi <strong>Q7 III</strong>. <strong>Budget:</strong> FifoPiMa (confirm current shop notes).</p>
+<hr>
+<h2>Two housings and transformer layout</h2>
+<p>Recommended: <strong>DAC chassis</strong> + <strong>Pi streamer chassis</strong>. The Pi gets its <strong>own</strong> 30 VA transformer (see <a href="../inputs.html#improving-pi-power--options-a-and-b">Inputs — Pi PSU</a>).</p>
+<div class="mermaid">flowchart TB
+  subgraph streamerBox [Streamer housing]
+    TX2[18011 or R-core 30VA paralleled 9V]
+    PSU2[5V linear 2.5A+]
+    Pi2[Pi Volumio]
+    TX2 --> PSU2 --> Pi2
+  end
+  subgraph dacBox [DAC housing]
+    T180[Amplimo 18011]
+    T280[Amplimo 28013]
+    Cen[Centaur]
+    Plac[Placid HD-BP]
+    REG33[3.3V fast LDO]
+    AM[Amanero]
+    BP[BridgePi]
+    FP[FifoPi Q7 III]
+    B[Buffalo]
+    M[Mercury]
+    T180 --> Cen --> B
+    T180 --> REG33 --> J5[FifoPi J5]
+    T280 --> Plac --> M
+    AM --> BP --> FP --> B
+    B --- M
+  end
+  Pi2 -->|USB rear panel| AM
+</div>
+<h3>What lives where</h3>
+<table>
+<thead>
+<tr>
+<th>DAC housing</th>
+<th>Streamer housing</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>18011 + 28013, IEC, earth</td>
+<td>Separate 18011 / R-core 30 VA (paralleled 9 V → Pi only)</td>
+</tr>
+<tr>
+<td>Centaur → Buffalo VD</td>
+<td>5 V linear → Pi</td>
+</tr>
+<tr>
+<td>Placid → Mercury ±15 V</td>
+<td>Pi + Volumio/moOde; Ethernet</td>
+</tr>
+<tr>
+<td>Buffalo + Mercury</td>
+<td>No Ian Canada boards</td>
+</tr>
+<tr>
+<td>Amanero + BridgePi + FifoPi near Buffalo</td>
+<td>No Digipi on USB path</td>
+</tr>
+<tr>
+<td>Coax SPDIF; rear USB-B; XLR/RCA</td>
+<td>USB A → DAC USB-B</td>
+</tr>
+</tbody></table>
+<p><strong>Coax-only alternative:</strong> Digipi+ PRO on the Pi → 75 Ω to Buffalo SPDIF — no Ian Canada in the DAC (<a href="../inputs.html#cheap-alternative-pi--digipi-pro--coax-spdif">Inputs</a>).</p>
+<h3>DAC chassis zones</h3>
+<pre><code>┌──────────────────────────────────────────────────────────────────────────┐
+│  DAC CHASSIS (rear: IEC; USB-B → Amanero)                                │
+│  [ 28013 ] → Placid → Mercury          [ 18011 ]                         │
+│       Black/Red → Centaur → VD              Orange/Yellow → 3.3 V → J5   │
+│         [ Amanero ─ BridgePi ─ FifoPi ]  → DCK D1 D2 GND                 │
+│         [ Buffalo on Mercury — center ]                                  │
+└──────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>18011 secondaries (DAC)</h3>
+<table>
+<thead>
+<tr>
+<th>Winding</th>
+<th>Feeds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Black/Red</td>
+<td>Centaur → Buffalo VD</td>
+</tr>
+<tr>
+<td>Orange/Yellow</td>
+<td>Rectifier → <strong>3.3 V</strong> → <strong>FifoPi J5</strong></td>
+</tr>
+<tr>
+<td>—</td>
+<td>Amanero ~5 V from <strong>USB VBUS</strong> (streamer/PC) — not Centaur</td>
+</tr>
+<tr>
+<td>BridgePi</td>
+<td>No supply (adapter only)</td>
+</tr>
+</tbody></table>
+<p><strong>28013</strong> feeds Placid only.</p>
+<hr>
+<h2>BOM (ballpark, verify on shop)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Approx. EUR</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Amanero Combo384</td>
+<td>~€75</td>
+</tr>
+<tr>
+<td>BridgePi</td>
+<td>~€37</td>
+</tr>
+<tr>
+<td>FifoPi Q7 III</td>
+<td>~€265</td>
+</tr>
+<tr>
+<td><strong>Base (Q7 III)</strong></td>
+<td><strong>~€377</strong></td>
+</tr>
+<tr>
+<td>FifoPiMa instead</td>
+<td>~€129 → base ~€241</td>
+</tr>
+</tbody></table>
+<p>HdmiPi is <strong>not</strong> needed for on-board Buffalo.</p>
+<hr>
+<h2>Wiring to Buffalo</h2>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Buffalo</th>
+<th>FifoPi Q7 III</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BCLK / SCK</td>
+<td><strong>DCK</strong></td>
+<td><strong>J8</strong></td>
+</tr>
+<tr>
+<td>LRCK</td>
+<td><strong>D1</strong></td>
+<td><strong>J9</strong></td>
+</tr>
+<tr>
+<td>DATA / SD</td>
+<td><strong>D2</strong></td>
+<td><strong>J10</strong></td>
+</tr>
+<tr>
+<td>GND</td>
+<td><strong>GND</strong></td>
+<td>Shield / clean return</td>
+</tr>
+<tr>
+<td>MCLK</td>
+<td>—</td>
+<td>Leave open first (<strong>J6/J11</strong>)</td>
+</tr>
+</tbody></table>
+<p><strong>SW1-1 OFF</strong>, I²S on SW1-2/3. Short U.FL or twisted pairs near Buffalo.</p>
+<hr>
+<h2>Power — do not load Centaur</h2>
+<table>
+<thead>
+<tr>
+<th>Rail</th>
+<th>Source (two-box default)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Buffalo VD</td>
+<td>Centaur ← 18011 Black/Red</td>
+</tr>
+<tr>
+<td>FifoPi J5 3.3 V</td>
+<td>18011 Orange/Yellow → fast-start ≥200 mA reg</td>
+</tr>
+<tr>
+<td>Amanero ~5 V</td>
+<td>USB VBUS from streamer</td>
+</tr>
+<tr>
+<td>Pi 5 V</td>
+<td>Own transformer in streamer box</td>
+</tr>
+</tbody></table>
+<p>Keep USB/Amanero (dirty) and FifoPi output → Buffalo (clean) on <strong>separate</strong> supplies/grounds so isolation is not bypassed. For DoP, consider disabling FifoPi hardware DoP so the ES9038 path is used — see Q7 manual.</p>
+<hr>
+<h2>Bring-up</h2>
+<ol>
+<li>Coax Stage B/C first.  </li>
+<li>Optional: Amanero alone → Buffalo before BridgePi/FifoPi.  </li>
+<li>Full stack; LOCK at 44.1 / 48 kHz.  </li>
+<li>Then clock upgrades / advanced MCK.</li>
+</ol>
+<p>Further: <a href="../inputs.html">Inputs</a> · <a href="links.html">Links</a></p>
+
+  </main>
+  <footer class="foot">
+    <p>Buffalo III SE Pro + Mercury — Twisted Pear DIY DAC build guide. Mains voltages are lethal — work safely.</p>
+    <p>Public GitHub Pages site · regenerate with <code>npm run build:pages</code></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="Segoe UI, Arial, sans-serif">
+  <title>Pi 3 full-linear 5.1 V PSU - Option B prefab PCB</title>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { fill: #f7f7f7; stroke: #555; stroke-width: 1.5; }
+      .xfmr { fill: #fdf6e3; stroke: #8a6d3b; stroke-width: 1.5; }
+      .reg { fill: #f3eef8; stroke: #6c3483; stroke-width: 1.5; }
+      .pi { fill: #eef7ee; stroke: #2e7d32; stroke-width: 1.5; }
+      .term { fill: #2ecc71; stroke: #1e8449; stroke-width: 1; }
+      .fuse { fill: #fff3cd; stroke: #c9a227; stroke-width: 1.5; }
+      .t { font-size: 12px; fill: #222; }
+      .tb { font-size: 18px; font-weight: 700; fill: #222; }
+      .ts { font-size: 11px; fill: #444; }
+      .tn { font-size: 10px; fill: #666; }
+      .w { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+      .ac { stroke: #c0392b; }
+      .ac2 { stroke: #2980b9; }
+      .dc { stroke: #27ae60; }
+      .gnd { stroke: #555; stroke-dasharray: 5 3; }
+      .note { fill: #f8f9fa; stroke: #adb5bd; stroke-width: 1; }
+    </style>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="900"/>
+
+  <text class="tb" x="40" y="36">Option B - Pi 3 full linear 5.1 V (prefab PCB)</text>
+  <text class="ts" x="40" y="56">Same IEC + F1 + 18011 as Option A; prefab board replaces bridge + C1 + LM1084</text>
+
+  <rect class="box" x="40" y="90" width="140" height="120" rx="6"/>
+  <text class="t" x="55" y="112" font-weight="700">IEC inlet</text>
+  <text class="ts" x="55" y="130">230 V + earth</text>
+  <circle class="term" cx="160" cy="150" r="5"/>
+  <text class="tn" x="120" y="154">L</text>
+  <circle class="term" cx="160" cy="175" r="5"/>
+  <text class="tn" x="120" y="179">N</text>
+  <circle class="term" cx="160" cy="200" r="5"/>
+  <text class="tn" x="112" y="204">PE</text>
+
+  <rect class="fuse" x="220" y="130" width="90" height="40" rx="4"/>
+  <text class="t" x="232" y="155" font-weight="700">F1 T160mA</text>
+  <text class="tn" x="235" y="185">primary</text>
+
+  <rect class="xfmr" x="360" y="80" width="220" height="200" rx="6"/>
+  <text class="t" x="375" y="102" font-weight="700">Amplimo 18011</text>
+  <text class="ts" x="375" y="120">30 VA / 2x9 V</text>
+  <text class="tn" x="375" y="140">Primary: White / White</text>
+  <line x1="380" y1="155" x2="540" y2="155" stroke="#8a6d3b" stroke-width="1.5"/>
+  <text class="ts" x="375" y="175">Sec A: Red - Yellow</text>
+  <text class="ts" x="375" y="193">Sec B: Blue - Grey</text>
+  <text class="tn" x="375" y="215">PARALLEL:</text>
+  <text class="tn" x="375" y="230">Red+Blue -&gt; AC1</text>
+  <text class="tn" x="375" y="245">Yellow+Grey -&gt; AC2</text>
+  <text class="tn" x="375" y="265">(verify polarity with DMM)</text>
+
+  <rect class="reg" x="640" y="90" width="340" height="210" rx="6"/>
+  <text class="t" x="655" y="115" font-weight="700">Prefab PSU PCB (pick one)</text>
+  <text class="ts" x="655" y="140">Primary: Audiophonics LT1084 module</text>
+  <text class="tn" x="655" y="158">(~1.2-19.5 V, 2.5 A) - closest to Option A</text>
+  <text class="ts" x="655" y="182">Alt: Audiophonics PSU S4-HP</text>
+  <text class="tn" x="655" y="200">(jumper off: 5-12.5 V; more headroom)</text>
+  <text class="tn" x="655" y="225">S3-LP discontinued - do not order.</text>
+  <text class="ts" x="655" y="250">AC in: paralleled 9 V from 18011</text>
+  <text class="ts" x="655" y="270">Set pot to ~5.1 V under Pi load</text>
+  <text class="tn" x="655" y="290">Board includes bridge + filter + regulator</text>
+
+  <rect class="fuse" x="820" y="340" width="120" height="50" rx="4"/>
+  <text class="t" x="835" y="362" font-weight="700">F2 T3.15 A</text>
+  <text class="tn" x="835" y="380">on +5 V</text>
+
+  <rect class="box" x="970" y="335" width="140" height="60" rx="6"/>
+  <text class="t" x="985" y="358" font-weight="700">DC out 5.1 V</text>
+  <text class="ts" x="985" y="378">jack or pigtail</text>
+
+  <rect class="pi" x="820" y="440" width="290" height="100" rx="6"/>
+  <text class="t" x="835" y="465" font-weight="700">Raspberry Pi 3</text>
+  <text class="ts" x="835" y="485">micro-USB power in</text>
+  <text class="ts" x="835" y="505">short thick cable</text>
+  <text class="tn" x="835" y="525">Volumio | Ethernet | USB -&gt; Amanero</text>
+
+  <path class="w ac" d="M160 150 H220"/>
+  <path class="w ac" d="M310 150 H375"/>
+  <text class="tn" x="320" y="142" fill="#c0392b">White (L)</text>
+  <path class="w ac2" d="M160 175 H375"/>
+  <text class="tn" x="250" y="198" fill="#2980b9">White (N)</text>
+
+  <path class="w gnd" d="M160 200 H200 V70 H1100 V860 H40 V200"/>
+  <text class="tn" x="50" y="75">PE -&gt; chassis earth (alu box)</text>
+
+  <path class="w ac" d="M580 200 H640" marker-end="url(#arr)"/>
+  <text class="tn" x="585" y="192" fill="#c0392b">AC1 Red+Blue</text>
+  <path class="w ac2" d="M580 230 H640" marker-end="url(#arr)"/>
+  <text class="tn" x="585" y="250" fill="#2980b9">AC2 Yel+Grey</text>
+
+  <path class="w dc" d="M900 300 V340" marker-end="url(#arr)"/>
+  <text class="tn" x="910" y="325" fill="#27ae60">+5.1 V</text>
+  <path class="w dc" d="M940 365 H970" marker-end="url(#arr)"/>
+  <path class="w dc" d="M1040 395 V440" marker-end="url(#arr)"/>
+
+  <path class="w gnd" d="M880 300 V420 H1000"/>
+  <text class="tn" x="890" y="415">GND -&gt; jack - -&gt; Pi GND</text>
+
+  <rect class="note" x="40" y="320" width="320" height="280" rx="6"/>
+  <text class="t" x="55" y="345" font-weight="700">Build notes (Option B)</text>
+  <text class="ts" x="55" y="370">1. Own box - not Buffalo Centaur / 18011.</text>
+  <text class="ts" x="55" y="390">2. Parallel secondaries only after polarity check.</text>
+  <text class="ts" x="55" y="410">3. Prefab replaces discrete bridge/C1/LM1084.</text>
+  <text class="ts" x="55" y="430">4. Still need IEC, F1, TX, box, earth, F2, cable.</text>
+  <text class="ts" x="55" y="450">5. Set 5.10-5.15 V with Pi playing.</text>
+  <text class="ts" x="55" y="470">6. Measure at Pi end of cable.</text>
+  <text class="ts" x="55" y="490">7. Mount PCB with airflow; board gets warm.</text>
+  <text class="ts" x="55" y="510">8. No USB HDD on Pi; Ethernet only.</text>
+  <text class="ts" x="55" y="530">9. GPIO 5V feed: keep F2.</text>
+  <text class="ts" x="55" y="555">10. Do not also wire Option A parts.</text>
+  <text class="tn" x="55" y="580">Alt TX: Audiophonics R-CORE 30VA 2x9V</text>
+
+  <rect class="note" x="40" y="620" width="740" height="250" rx="6"/>
+  <text class="t" x="55" y="645" font-weight="700">Prefab hookup (simplified)</text>
+  <text class="ts" x="55" y="680">18011 paralleled secondaries -&gt; PCB AC terminals</text>
+  <text class="ts" x="55" y="700">PCB DC+ -&gt; F2 -&gt; +5.1 V jack -&gt; Pi micro-USB</text>
+  <text class="ts" x="55" y="720">PCB DC- / GND -&gt; jack - -&gt; Pi GND + chassis star</text>
+  <text class="ts" x="55" y="745">LT1084 module: adjust pot for ~5.1 V (2.5 A class)</text>
+  <text class="ts" x="55" y="765">S4-HP: jumper OFF for 5-12.5 V range; then pot to ~5.1 V</text>
+  <text class="tn" x="55" y="795">Shop links in OPTIONAL-USB-INPUT.md (Pi section).</text>
+  <text class="tn" x="55" y="820">See Option A diagram for discrete hand-wired regulator stage.</text>
+  <text class="tn" x="55" y="845">Power is remaining Pi upgrade (Ethernet / USB / Volumio already OK).</text>
+
+  <rect class="note" x="820" y="580" width="290" height="290" rx="6"/>
+  <text class="t" x="835" y="605" font-weight="700">Wire legend</text>
+  <line class="w ac" x1="835" y1="630" x2="900" y2="630"/>
+  <text class="ts" x="910" y="634">AC live / sec A</text>
+  <line class="w ac2" x1="835" y1="660" x2="900" y2="660"/>
+  <text class="ts" x="910" y="664">AC neutral / sec B</text>
+  <line class="w dc" x1="835" y1="690" x2="900" y2="690"/>
+  <text class="ts" x="910" y="694">DC +</text>
+  <line class="w gnd" x1="835" y1="720" x2="900" y2="720"/>
+  <text class="ts" x="910" y="724">GND / PE</text>
+  <text class="tn" x="835" y="760">Same shared parts as Option A</text>
+  <text class="tn" x="835" y="780">(IEC, F1, TX, F2, cable).</text>
+  <text class="tn" x="835" y="810">Only the regulator stage</text>
+  <text class="tn" x="835" y="830">is a bought PCB.</text>
+</svg>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buffalo III SE Pro + Mercury DAC</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Buffalo + Mercury DAC</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="BUILD.html">Build guide</a>
+      <a href="inputs.html">S/PDIF &amp; USB</a>
+      <a href="reference/dip-switches.html">DIP switches</a>
+      <a href="reference/links.html">Links</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Buffalo III SE Pro + Mercury DAC</h1>
+<p><strong>DIY build guide</strong> for a Twisted Pear Audio stack: <strong>Buffalo III SE Pro</strong> (ES9038PRO) + <strong>Mercury V1.1</strong> I/V, powered by <strong>Centaur</strong> (5 V) and <strong>Placid HD-BP</strong> (±15 V), with Amplimo toroids for <strong>230 V EU</strong>.</p>
+<p>This site is a <strong>manual and reference</strong> for builders. It covers assembly order, wiring, staged bring-up, <strong>coax S/PDIF</strong>, and optional <strong>USB → I²S</strong> (Twisted Pear Hermes/Cronus or Ian Canada via Audiophonics).</p>
+<hr>
+<h2>System at a glance</h2>
+<pre><code>  IEC (fused) ──► Amplimo 18011 (2×9 V)  ──► Centaur 5 V ──► Buffalo VD
+              └──► Amplimo 28013 (2×15 V) ──► Placid ±15 V ──► Mercury PWRL/PWRR
+
+  Digital in: coax S/PDIF (default)  and/or  USB → I²S (optional)
+                    │                              │
+                    └──────────► Buffalo ES9038 ◄──┘
+                                      │ stacked headers
+                                   Mercury I/V
+                                      │
+                                 XLR / RCA out
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Part</th>
+<th>Power</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DAC</td>
+<td>Buffalo III SE Pro, ES9038PRO, Trident SR ×3, AVCC SR</td>
+<td><strong>VD</strong> from Centaur</td>
+</tr>
+<tr>
+<td>I/V</td>
+<td>Mercury V1.1</td>
+<td><strong>±15 V</strong> from Placid HD-BP</td>
+</tr>
+<tr>
+<td>Digital PSU</td>
+<td>Centaur</td>
+<td>Amplimo <strong>18011</strong> (30 VA, 2×9 V) — one winding</td>
+</tr>
+<tr>
+<td>Analog PSU</td>
+<td>Placid HD-BP 2.1</td>
+<td>Amplimo <strong>28013</strong> (50 VA, 2×15 V)</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Coax S/PDIF default; optional USB → I²S</td>
+<td>See <a href="inputs.html">S/PDIF &amp; USB</a></td>
+</tr>
+</tbody></table>
+<p><strong>Key targets:</strong> Centaur <strong>5.0–5.10 V</strong> (Trident inputs ≤5 V). Placid <strong>±15.0 V</strong>, shunt ~<strong>50–60 mA</strong>/rail idle. Mercury <strong>R1/R2 = 60.4 Ω</strong> for ES9038PRO.</p>
+<hr>
+<h2>Start here</h2>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><a href="BUILD.html">Build guide</a></strong></td>
+<td>Workshop sequence — populate, wire, staged power-up</td>
+</tr>
+<tr>
+<td><strong><a href="inputs.html">S/PDIF &amp; USB</a></strong></td>
+<td>Coax, Digipi streamer, Amanero / Hermes / Cronus, Ian Canada, Pi</td>
+</tr>
+<tr>
+<td><strong><a href="reference/dip-switches.html">DIP switches</a></strong></td>
+<td>SW1 / SW2 presets and firmware tables</td>
+</tr>
+<tr>
+<td><strong><a href="reference/ian-canada-usb.html">Ian Canada USB</a></strong></td>
+<td>Audiophonics stack, two chassis, BOM</td>
+</tr>
+<tr>
+<td><strong><a href="reference/links.html">Links &amp; manuals</a></strong></td>
+<td>Official docs and local PDFs</td>
+</tr>
+</tbody></table>
+<h3>Module hubs</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Hub</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="modules/placid.html">Placid HD-BP</a></td>
+<td>Analog ±15 V shunt supply</td>
+</tr>
+<tr>
+<td><a href="modules/centaur.html">Centaur</a></td>
+<td>Digital 5 V series supply</td>
+</tr>
+<tr>
+<td><a href="modules/buffalo.html">Buffalo III SE Pro</a></td>
+<td>DAC prep, pads, Stage B</td>
+</tr>
+<tr>
+<td><a href="modules/mercury.html">Mercury V1.1</a></td>
+<td>I/V populate, 60.4 Ω, stack</td>
+</tr>
+</tbody></table>
+<p><strong>Interactive wiring diagram:</strong> open <a href="diagrams/system-wiring.html">diagrams/system-wiring.html</a> in a browser.</p>
+<hr>
+<h2>Recommended build order</h2>
+<ol>
+<li>Placid HD-BP — populate → bench <strong>±15 V</strong> (no Mercury)  </li>
+<li>Centaur — populate → bench <strong>5 V</strong> (no Buffalo)  </li>
+<li>Mercury — through-hole (60.4 Ω, headers, terminals)  </li>
+<li>Buffalo — terminals, pot/LEDs, DIP for coax  </li>
+<li>Chassis — IEC, transformers, star ground  </li>
+<li>DC wiring — supplies to boards  </li>
+<li>Stack Buffalo on Mercury  </li>
+<li>S/PDIF + outputs  </li>
+<li>Staged power-up (<a href="BUILD.html#10-staged-power-up-and-checks">Build guide §10</a>)</li>
+</ol>
+<hr>
+<h2>Safety</h2>
+<p>Mains wiring is lethal. Use a <strong>fused IEC</strong>, earth the chassis, and prefer a <strong>variac + dim-bulb</strong> for first Placid bring-up. Discharge electrolytics before probing. First listening tests: <strong>volume down</strong> on the amp.</p>
+<hr>
+<h2>Vendor manuals (on this site)</h2>
+<p>Local PDFs in <code>docs/</code> when published: Leon Placid guide, Buffalo integration guide, Amplimo datasheets, Ian Canada / Amanero USB manuals — see <a href="reference/links.html">Links</a>.</p>
+
+  </main>
+  <footer class="foot">
+    <p>Buffalo III SE Pro + Mercury — Twisted Pear DIY DAC build guide. Mains voltages are lethal — work safely.</p>
+    <p>Public GitHub Pages site · regenerate with <code>npm run build:pages</code></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mercury V1.1 — I/V stage</title>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Buffalo + Mercury DAC</a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../BUILD.html">Build guide</a>
+      <a href="../inputs.html">S/PDIF &amp; USB</a>
+      <a href="../reference/dip-switches.html">DIP switches</a>
+      <a href="../reference/links.html">Links</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Mercury V1.1 — I/V stage</h1>
+<p>← <a href="../index.html">Home</a> · <a href="../BUILD.html">Build guide</a> · <a href="placid.html">Placid</a> · <a href="buffalo.html">Buffalo</a></p>
+<p><strong>Role:</strong> Current-to-voltage conversion, mute relay, balanced/SE outputs for <strong>ES9038PRO</strong>.<br><strong>Power:</strong> Placid HD-BP <strong>±15 V</strong> → <strong>PWRL</strong> / <strong>PWRR</strong> (one Placid is enough for stereo).</p>
+<p><img src="../mercury-build/photos/04-pcb-top-smd-populated.jpg" alt="PCB — SMD done"></p>
+<hr>
+<h2>PCB tour</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Silkscreen</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Left</td>
+<td><strong>PWRL</strong>, <strong>PWRR</strong></td>
+<td>Each +15 / GND / −15</td>
+</tr>
+<tr>
+<td>Center</td>
+<td><strong>IN_L</strong>, <strong>IN_R</strong></td>
+<td>Male long pins <strong>up</strong> toward Buffalo</td>
+</tr>
+<tr>
+<td>Edges</td>
+<td><strong>OUT_L</strong>, <strong>OUT_R</strong></td>
+<td>Balanced − / GND / +</td>
+</tr>
+<tr>
+<td>SMD</td>
+<td>LME49600 etc.</td>
+<td>Usually already soldered</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Through-hole — ES9038PRO</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Value</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>R1 / R2</strong> (all)</td>
+<td><strong>60.4 Ω</strong></td>
+<td><strong>Install</strong></td>
+</tr>
+<tr>
+<td>Other R1/R2 tapes (243 / 499 Ω…)</td>
+<td>—</td>
+<td>Spares — <strong>do not</strong> use on 9038</td>
+</tr>
+<tr>
+<td><strong>CF1</strong></td>
+<td>2.2 nF WIMA</td>
+<td>Install</td>
+</tr>
+<tr>
+<td><strong>CD1–CD4</strong></td>
+<td>330 µF 25 V</td>
+<td>Observe +</td>
+</tr>
+<tr>
+<td><strong>K1</strong></td>
+<td>DPDT relay</td>
+<td>Silkscreen orientation</td>
+</tr>
+<tr>
+<td>Headers</td>
+<td>IN / KL</td>
+<td>Male toward DAC</td>
+</tr>
+<tr>
+<td>Terminals</td>
+<td>PWR / OUT</td>
+<td>Last</td>
+</tr>
+</tbody></table>
+<p><img src="../mercury-build/photos/01-kit-passives-relay-r1r2-cf-cd.jpg" alt="Passives kit"></p>
+<hr>
+<h2>Stack and power</h2>
+<ul>
+<li>Female headers on Buffalo bottom, male on Mercury top.  </li>
+<li>Standoffs for clearance.  </li>
+<li>Feed both PWRL and PWRR from one Placid OUT (or separate star runs).  </li>
+<li>Typical draw ~100 mA/rail/channel → ~200 mA/rail stereo.</li>
+</ul>
+<p>Bring-up only after Placid and Centaur are trimmed (<a href="../BUILD.html#10-staged-power-up-and-checks">Build guide §10</a>).</p>
+
+  </main>
+  <footer class="foot">
+    <p>Buffalo III SE Pro + Mercury — Twisted Pear DIY DAC build guide. Mains voltages are lethal — work safely.</p>
+    <p>Public GitHub Pages site · regenerate with <code>npm run build:pages</code></p>
+  </footer>
+</body>
+</html>

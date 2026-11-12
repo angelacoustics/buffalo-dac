@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buffalo + Mercury — step-by-step build guide</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Buffalo + Mercury DAC</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="BUILD.html">Build guide</a>
+      <a href="inputs.html">S/PDIF &amp; USB</a>
+      <a href="reference/dip-switches.html">DIP switches</a>
+      <a href="reference/links.html">Links</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Buffalo + Mercury — step-by-step build guide</h1>
+<p><strong>Twisted Pear</strong> Buffalo III SE Pro (ES9038PRO) + Mercury V1.1, Centaur 5 V, Placid HD-BP ±15 V, Amplimo <strong>18011</strong> / <strong>28013</strong>, <strong>230 V EU</strong>.</p>
+<p>This is the <strong>workshop document</strong>: follow phases in order. Module detail lives in the hubs; input options in <a href="inputs.html">S/PDIF &amp; USB</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Deep references</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="modules/placid.html">Placid</a></td>
+<td>Populate ±15 V, TO-220 polarity, first power</td>
+</tr>
+<tr>
+<td><a href="modules/centaur.html">Centaur</a></td>
+<td>5 V bench trim</td>
+</tr>
+<tr>
+<td><a href="modules/buffalo.html">Buffalo</a></td>
+<td>Pads, headers, Stage B</td>
+</tr>
+<tr>
+<td><a href="modules/mercury.html">Mercury</a></td>
+<td>60.4 Ω, stack</td>
+</tr>
+<tr>
+<td><a href="reference/dip-switches.html">DIP switches</a></td>
+<td>SW1 / SW2</td>
+</tr>
+<tr>
+<td><a href="inputs.html">S/PDIF &amp; USB</a></td>
+<td>Coax, USB, Pi, Ian Canada</td>
+</tr>
+<tr>
+<td><a href="diagrams/system-wiring.html">System wiring diagram</a></td>
+<td>Browser SVG</td>
+</tr>
+</tbody></table>
+<p><strong>Mains (this guide):</strong> Netherlands / EU — <strong>230 V, 50 Hz</strong>. Amplimo primaries are a single <strong>230 V</strong> winding (two white leads).</p>
+<hr>
+<h2>1. System block diagram</h2>
+<div class="mermaid">flowchart TB
+  subgraph mains [Mains 230V]
+    IEC[IEC inlet fuse switch]
+  end
+  subgraph xfmr [Transformers]
+    T9[Amplimo 18011 2x9V]
+    T15[Amplimo 28013 2x15V]
+  end
+  subgraph psu [Power supplies]
+    Centaur[Centaur 5V]
+    PlacidBP[Placid HD-BP plus minus 15V]
+  end
+  subgraph digital [Digital]
+    B3[Buffalo III SE Pro ES9038]
+  end
+  subgraph analog [Analog]
+    Merc[Mercury V1.1]
+    Out[XLR and RCA]
+  end
+  SPDIF[Coax SPDIF in]
+  USBopt["USB I2S optional"]
+  IEC --> T9
+  IEC --> T15
+  T9 --> Centaur
+  T15 --> PlacidBP
+  Centaur -->|VD 5V| B3
+  PlacidBP -->|PWRL PWRR| Merc
+  B3 -->|stacked I/V headers| Merc
+  Merc --> Out
+  SPDIF --> B3
+  USBopt -.->|DCK D1 D2| B3
+</div>
+<h3>What each block does</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>IEC + fuse + switch</strong></td>
+<td>Safe 230 V entry; PE bonds to chassis</td>
+</tr>
+<tr>
+<td><strong>18011 (2×9 V)</strong></td>
+<td>AC for Centaur (one winding); spare for future USB/FifoPi 3.3 V</td>
+</tr>
+<tr>
+<td><strong>28013 (2×15 V)</strong></td>
+<td>AC for Placid bipolar halves</td>
+</tr>
+<tr>
+<td><strong>Centaur</strong></td>
+<td>Series-regulated ~5 V → Buffalo <strong>VD</strong> (feeds Tridents / AVCC)</td>
+</tr>
+<tr>
+<td><strong>Placid HD-BP</strong></td>
+<td>Shunt-regulated <strong>+15 / GND / −15</strong> → Mercury</td>
+</tr>
+<tr>
+<td><strong>Buffalo</strong></td>
+<td>ES9038PRO DAC + on-board firmware + Trident/AVCC</td>
+</tr>
+<tr>
+<td><strong>Mercury</strong></td>
+<td>Current → voltage (I/V), mute relay, balanced/SE outs</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. Resolved choices (read before soldering)</h2>
+<h3>Mercury gain — ES9038PRO</h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>60.4 Ω</strong></td>
+<td><strong>Install</strong> at every <strong>R1</strong> / <strong>R2</strong> (ES9038PRO)</td>
+</tr>
+<tr>
+<td>243 / 499 Ω</td>
+<td>Other ESS parts — <strong>do not</strong> use on ES9038PRO</td>
+</tr>
+</tbody></table>
+<p>Also install kit <strong>2.2 nF</strong> at <strong>CF1_L / CF1_R</strong> and relay <strong>K1</strong> per silkscreen.</p>
+<h3>Centaur target</h3>
+<p><strong>5.0–5.10 V</strong> preferred; do <strong>not</strong> exceed <strong>~5.25 V</strong> (Trident SR inputs ≤ <strong>5 V</strong>).</p>
+<h3>Accessory bag (typical)</h3>
+<p>Pot + ADC harness (digital volume on <strong>PB4</strong>), Trident heatsinks + thermal tape, green terminals, optional fixed <strong>R2</strong> set resistor for the supply once trimmed. Confirm labels before soldering fixed resistors — Centaur “R2 fixed” is <strong>not</strong> Mercury R1/R2.</p>
+<hr>
+<h2>3. Build order</h2>
+<ol>
+<li>Placid — bench ±15 V  </li>
+<li>Centaur — bench 5 V  </li>
+<li>Mercury — through-hole  </li>
+<li>Buffalo — terminals, pot, DIP  </li>
+<li>Chassis — IEC, trafos, star ground  </li>
+<li>DC wiring  </li>
+<li>Stack DAC on Mercury  </li>
+<li>S/PDIF + outputs  </li>
+<li>Staged power-up (§10)</li>
+</ol>
+<hr>
+<h2>4. Placid HD-BP 2.1</h2>
+<p>Detail: <a href="modules/placid.html">modules/placid.md</a>. Follow Leon <a href="leonvb-Placid_HD_2.1_Guide_V1.0.pdf">Placid HD 2.1 guide</a> (local PDF on the published site).</p>
+<ul>
+<li>Populate shortest → tallest; thermally couple matched pairs before soldering.</li>
+<li><strong>TO-220:</strong> <strong>MJF127 (PNP) → QP1/QP2</strong>, <strong>MJF122 (NPN) → QN1/QN2</strong>. Same pinout footprint — <strong>wrong part in the wrong footprint burns sense resistors</strong>.</li>
+<li>Side <strong>A</strong> / <strong>B</strong> = + / − rails. Observe electrolytic polarity.</li>
+</ul>
+<p><strong>First power (no Mercury):</strong></p>
+<ol>
+<li>VR1 (current) ~<strong>500 Ω</strong> on outer VR1 pads (safe start).  </li>
+<li>VR2 (voltage) ~<strong>1 kΩ</strong> on outer VR2 pads; trim to <strong>15 V</strong> live.  </li>
+<li>One half at a time; prefer <strong>variac + dim-bulb</strong>.  </li>
+<li>Set <strong>±15.0 V</strong> at OUT; shunt ~<strong>50–60 mA</strong>/side (TP_OUT vs TP_SHUNT: mV ≈ mA).</li>
+</ol>
+<hr>
+<h2>5. Transformers — Amplimo (230 V EU)</h2>
+<h3>Primary</h3>
+<p>Both <strong>18011</strong> and <strong>28013</strong>: two <strong>white</strong> leads → <strong>L</strong> / <strong>N</strong> via fused switched IEC. Bond chassis to <strong>PE</strong>.</p>
+<p>Suggested fusing: <strong>T160 mA</strong> (18011) / <strong>T250 mA</strong> (28013), or one shared <strong>T250 mA</strong> if both on one inlet.</p>
+<h3>Secondaries</h3>
+<table>
+<thead>
+<tr>
+<th>Trafo</th>
+<th>Winding (datasheet colours)</th>
+<th>Feeds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>18011</strong></td>
+<td>Black/Red <strong>or</strong> Orange/Yellow — <strong>one</strong> pair</td>
+<td>Centaur AC</td>
+</tr>
+<tr>
+<td><strong>18011</strong></td>
+<td>Other pair</td>
+<td>Tape unused, or later USB / FifoPi 3.3 V</td>
+</tr>
+<tr>
+<td><strong>28013</strong></td>
+<td>Black/Red → Placid <strong>S1</strong>; Orange/Yellow → <strong>S2</strong></td>
+<td>+ / − halves</td>
+</tr>
+</tbody></table>
+<p>Some 28013 harnesses use <strong>Red/Yellow</strong> and <strong>Blue/Grey</strong> pairs — same idea: one pair per Placid AC input. If OUT polarity is reversed, swap the two pairs at S1/S2.</p>
+<hr>
+<h2>6. Mercury V1.1</h2>
+<p>Detail: <a href="modules/mercury.html">modules/mercury.md</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>60.4 Ω</strong> R1/R2</td>
+<td>ES9038PRO</td>
+</tr>
+<tr>
+<td>2.2 nF CF1</td>
+<td>Film</td>
+</tr>
+<tr>
+<td>330 µF CD1–CD4</td>
+<td>Observe +</td>
+</tr>
+<tr>
+<td>K1 relay</td>
+<td>Silkscreen pin 1</td>
+</tr>
+<tr>
+<td>Headers</td>
+<td>Male up toward DAC</td>
+</tr>
+<tr>
+<td>PWRL / PWRR</td>
+<td>+15 / GND / −15 each</td>
+</tr>
+<tr>
+<td>OUT_L / OUT_R</td>
+<td>Balanced − / GND / +</td>
+</tr>
+</tbody></table>
+<p>One Placid can feed both PWRL and PWRR (~200 mA/rail stereo draw is typical).</p>
+<hr>
+<h2>7. Buffalo III SE Pro</h2>
+<p>Detail: <a href="modules/buffalo.html">modules/buffalo.md</a>. Official: <a href="https://twistedpearaudio.github.io/blog/docs_b3sepro/manual.html">BIII SE Pro manual</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Green terminal</td>
+<td><strong>VD / GND</strong> from Centaur</td>
+</tr>
+<tr>
+<td>Female headers</td>
+<td>Bottom I/V stack</td>
+</tr>
+<tr>
+<td>LOCK / A_MUTE</td>
+<td>Front LEDs</td>
+</tr>
+<tr>
+<td>ADC pot</td>
+<td>Wiper → <strong>PB4</strong>; or jumper 3.3 V → PB4 for full scale</td>
+</tr>
+<tr>
+<td><strong>SW1-1 ON</strong></td>
+<td>Coax S/PDIF (default)</td>
+</tr>
+</tbody></table>
+<p>Do not power Tridents above <strong>5 V</strong> at <strong>VD</strong>.</p>
+<hr>
+<h2>8. Chassis layout (single box)</h2>
+<pre><code>[ Rear: IEC + fuse + switch ]
+[ Corner: 28013 ]     [ Corner: 18011 ]
+[ Centaur ]           [ Placid HD-BP ]
+[ Buffalo + Mercury stack — center, away from toroids ]
+[ Front/rear: coax in, optional USB, XLR/RCA out, LEDs, volume ]
+</code></pre>
+<p>Twist transformer leads. Keep ≥10 mm clearance (or double insulation) from mains. Fuse in <strong>L</strong>.</p>
+<hr>
+<h2>9. DC and signal wiring</h2>
+<h3>DC</h3>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Centaur +</td>
+<td>Buffalo <strong>VD</strong></td>
+</tr>
+<tr>
+<td>Centaur −</td>
+<td>Buffalo <strong>GND</strong> + star</td>
+</tr>
+<tr>
+<td>Placid + / GND / −</td>
+<td>Mercury <strong>PWRL</strong> and <strong>PWRR</strong></td>
+</tr>
+</tbody></table>
+<p>Connect star <strong>GND</strong> first; trim supplies before loading.</p>
+<h3>Coax S/PDIF</h3>
+<table>
+<thead>
+<tr>
+<th>RCA</th>
+<th>Buffalo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Center</td>
+<td><strong>SPDIF</strong></td>
+</tr>
+<tr>
+<td>Shield</td>
+<td><strong>GND</strong></td>
+</tr>
+</tbody></table>
+<p><strong>75 Ω</strong> coax; keep chassis run short. <strong>SW1-1 ON</strong>.</p>
+<p>Cheap streamer: Pi + Digipi+ PRO → same pads — <a href="inputs.html#cheap-alternative-pi--digipi-pro--coax-spdif">inputs.md</a>.</p>
+<h3>Outputs</h3>
+<p>Mercury <strong>OUT_L/R</strong> → XLR (pin 2 +, pin 3 −, pin 1 chassis/star). SE taps → RCA if used.</p>
+<h3>Optional USB / I²S</h3>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Buffalo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BCLK</td>
+<td><strong>DCK</strong></td>
+</tr>
+<tr>
+<td>LRCK</td>
+<td><strong>D1</strong></td>
+</tr>
+<tr>
+<td>DATA</td>
+<td><strong>D2</strong></td>
+</tr>
+<tr>
+<td>GND</td>
+<td><strong>GND</strong></td>
+</tr>
+</tbody></table>
+<p><strong>SW1-1 OFF</strong> for serial. Full paths: <a href="inputs.html">inputs.md</a>.</p>
+<hr>
+<h2>10. Staged power-up and checks</h2>
+<h3>Stage A — Supplies only</h3>
+<ol>
+<li>Placid ±15 V, shunt OK, no oscillation.  </li>
+<li>Centaur 5.0–5.25 V no load.</li>
+</ol>
+<h3>Stage B — Buffalo only</h3>
+<ol>
+<li>Centaur → <strong>VD/GND</strong>; Mercury unstacked or ±15 off.  </li>
+<li>Check Trident outs (~3.3 V, ~1.3 V).  </li>
+<li>Later: <strong>LOCK</strong> with valid digital input.</li>
+</ol>
+<h3>Stage C — Full system</h3>
+<ol>
+<li>Stack Mercury; apply ±15 V.  </li>
+<li>Apply S/PDIF (or USB with correct DIP).  </li>
+<li><strong>LOCK</strong> solid; no DC on SE outs after mute delay.  </li>
+<li>Confirm <strong>60.4 Ω</strong> if level is wrong.</li>
+</ol>
+<p>Filter experiments: <a href="reference/dip-switches.html#sw1-positions-68-filter-selection">DIP switches</a>.</p>
+<hr>
+<h2>11. Safety checklist</h2>
+<ul>
+<li>Mains fused and insulated; PE to chassis  </li>
+<li>No AC on DC terminals before load  </li>
+<li>ESD care on DAC/Mercury  </li>
+<li>First listen: amp volume down  </li>
+<li>Heatsinks warm/hot on shunt supplies is normal</li>
+</ul>
+<hr>
+<h2>12. Parts ↔ transformer map</h2>
+<table>
+<thead>
+<tr>
+<th>Amplimo</th>
+<th>Secondary</th>
+<th>Powers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>18011</strong> 30 VA</td>
+<td>2×9 V</td>
+<td>Centaur → Buffalo 5 V</td>
+</tr>
+<tr>
+<td><strong>28013</strong> 50 VA</td>
+<td>2×15 V</td>
+<td>Placid → Mercury ±15 V</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>13. When something is wrong</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No LOCK</td>
+<td>Coax 75 Ω / wiring; or USB: SW1-1 OFF, I²S SW1-2/3, interface powered</td>
+</tr>
+<tr>
+<td>One channel low</td>
+<td>Relay, R1/R2, stack headers</td>
+</tr>
+<tr>
+<td>±15 V collapses</td>
+<td>Placid CCS too low; Mercury short</td>
+</tr>
+<tr>
+<td>5 V sag / heat</td>
+<td>Centaur current; Buffalo short</td>
+</tr>
+<tr>
+<td>Hum</td>
+<td>Star ground; coax shield strategy</td>
+</tr>
+</tbody></table>
+<p>Support: <a href="http://www.twistedpearaudio.com/forum/">Twisted Pear forum</a> · <a href="mailto:feedback@twistedpearaudio.com">feedback@twistedpearaudio.com</a></p>
+
+  </main>
+  <footer class="foot">
+    <p>Buffalo III SE Pro + Mercury — Twisted Pear DIY DAC build guide. Mains voltages are lethal — work safely.</p>
+    <p>Public GitHub Pages site · regenerate with <code>npm run build:pages</code></p>
+  </footer>
+</body>
+</html>

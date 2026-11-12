@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital inputs — coax S/PDIF and optional USB</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Buffalo + Mercury DAC</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="BUILD.html">Build guide</a>
+      <a href="inputs.html">S/PDIF &amp; USB</a>
+      <a href="reference/dip-switches.html">DIP switches</a>
+      <a href="reference/links.html">Links</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Digital inputs — coax S/PDIF and optional USB</h1>
+<p>← <a href="index.html">Home</a> · <a href="BUILD.html">Build guide</a> · <a href="reference/dip-switches.html">DIP switches</a> · <a href="reference/ian-canada-usb.html">Ian Canada detail</a></p>
+<p>Default for this build: <strong>75 Ω coax S/PDIF</strong>. USB is optional — Centaur, Placid, Mercury, and the Buffalo stack stay the same; only how audio reaches the ES9038 changes.</p>
+<hr>
+<h2>Coax vs USB at a glance</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Coax S/PDIF (default)</strong></th>
+<th><strong>USB → I²S serial (optional)</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Source</strong></td>
+<td>Streamer, CD transport, TV, <strong>Pi + Digipi HAT</strong></td>
+<td>PC, Mac, Raspberry Pi (USB host)</td>
+</tr>
+<tr>
+<td><strong>Buffalo pads</strong></td>
+<td><strong>SPDIF</strong> + <strong>GND</strong></td>
+<td><strong>DCK</strong>, <strong>D1</strong>, <strong>D2</strong>, <strong>GND</strong></td>
+</tr>
+<tr>
+<td><strong>Extra hardware</strong></td>
+<td>RCA + 75 Ω coax</td>
+<td>USB interface board(s) + rear USB jack</td>
+</tr>
+<tr>
+<td><strong>Firmware</strong></td>
+<td><strong>SW1-1 ON</strong></td>
+<td><strong>SW1-1 OFF</strong>; set I²S on <strong>SW1-2/3</strong></td>
+</tr>
+<tr>
+<td><strong>Interface power</strong></td>
+<td>—</td>
+<td><strong>Not</strong> from Centaur</td>
+</tr>
+</tbody></table>
+<p>You may wire <strong>both</strong> and switch with <strong>SW1-1</strong>, but drive <strong>only one source at a time</strong>.</p>
+<hr>
+<h2>Coax S/PDIF (consumer)</h2>
+<table>
+<thead>
+<tr>
+<th>RCA</th>
+<th>Buffalo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Center</td>
+<td><strong>SPDIF</strong></td>
+</tr>
+<tr>
+<td>Shield</td>
+<td><strong>GND</strong></td>
+</tr>
+</tbody></table>
+<p>Keep the chassis run short. Power-cycle after DIP changes. Bring up with a known-good coax source before adding USB.</p>
+<h3>Cheap alternative: Pi + Digipi+ PRO → coax</h3>
+<pre><code>[ Raspberry Pi + Volumio / moOde ]
+          │  I²S (on HAT)
+          ▼
+┌──────────────────┐
+│  Digipi+ PRO     │  WM8804 → coax RCA
+└──────────────────┘
+          │  75 Ω coax
+          ▼
+   [ Buffalo SPDIF + GND ]     SW1-1 ON
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Product</strong></td>
+<td>Audiophonics <a href="https://www.audiophonics.fr/en/dac-and-interface-modules/audiophonics-digipi-pro-digital-interface-wm8804-for-raspberry-pi-p-12150.html">Digipi+ PRO</a> (~€22)</td>
+</tr>
+<tr>
+<td><strong>Firmware</strong></td>
+<td><strong>SW1-1 ON</strong> — same as any other coax source</td>
+</tr>
+<tr>
+<td><strong>Pi software</strong></td>
+<td>Volumio/moOde: I²S driver <strong>HiFiBerry Digi+ Pro</strong></td>
+</tr>
+<tr>
+<td><strong>Pi power</strong></td>
+<td>Own linear PSU — <a href="#improving-pi-power--options-a-and-b">Options A/B</a> — <strong>not</strong> Centaur</td>
+</tr>
+</tbody></table>
+<p>This path does <strong>not</strong> need Amanero or Ian Canada boards inside the DAC.</p>
+<hr>
+<h2>Where USB fits</h2>
+<p>The Buffalo has <strong>no USB port</strong>. A separate USB → I²S front-end ends at <strong>DCK / D1 / D2 / GND</strong>. Isolation and reclocking live in that front-end.</p>
+<pre><code>[ Computer / streamer ]
+          │  USB
+          ▼
+┌──────────────────┐
+│  USB interface   │  Amanero (+ isolation / reclock)
+└──────────────────┘
+          │  short I²S
+          ▼
+┌──────────────────┐
+│ Buffalo + ES9038 │  DCK · D1 · D2 · GND
+└──────────────────┘
+          │
+      [ Mercury → outs ]
+</code></pre>
+<hr>
+<h2>Twisted Pear stack: Amanero → Hermes → Cronus</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Module</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>USB → serial</td>
+<td><strong>Amanero</strong> Combo384-class</td>
+<td>BCLK / LRCK / DATA</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td><strong>Hermes-Amanero</strong> (optional)</td>
+<td>Breaks PC ground noise</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td><strong>Cronus</strong> (optional)</td>
+<td>Master clocks; Amanero in <strong>slave</strong> mode</td>
+</tr>
+</tbody></table>
+<p><strong>Minimum:</strong> Amanero → Buffalo pads. <strong>Full:</strong> PC → Amanero → Hermes → Cronus → same pads.</p>
+<div class="mermaid">flowchart TB
+  PC[Computer USB]
+  AM[Amanero]
+  HE[Hermes optional]
+  CR[Cronus optional]
+  BUF[Buffalo serial pads]
+  PC --> AM
+  AM --> HE
+  HE --> CR
+  CR -->|DCK D1 D2 GND| BUF
+</div>
+<p>With Cronus, plan for Amanero <strong>slave</strong> firmware. Start with simple USB + Buffalo on-board 100 MHz clock first.</p>
+<p><strong>Docs:</strong> <a href="https://twistedpearaudio.github.io/blog/docs_hermes_bbb/overview.html">Hermes</a> · <a href="https://twistedpearaudio.github.io/blog/docs_cronus/overview.html">Cronus</a></p>
+<hr>
+<h2>Audiophonics / Ian Canada alternative</h2>
+<p>Audiophonics stocks <strong>Amanero</strong> but <strong>not</strong> Hermes/Cronus. Equivalent DIY path:</p>
+<table>
+<thead>
+<tr>
+<th>Twisted Pear</th>
+<th>Ian Canada</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Amanero</td>
+<td>Amanero + <strong>BridgePi</strong></td>
+<td>USB → I²S</td>
+</tr>
+<tr>
+<td>Hermes</td>
+<td><strong>FifoPi</strong> isolator</td>
+<td>Galvanic isolation</td>
+</tr>
+<tr>
+<td>Cronus</td>
+<td><strong>FifoPi</strong> FIFO/reclock</td>
+<td>Reclocking</td>
+</tr>
+</tbody></table>
+<p>FifoPi replaces Hermes <strong>and</strong> Cronus on one module. Do <strong>not</strong> flash Cronus-style Amanero slave firmware for this path — follow Ian Canada docs.</p>
+<p><strong>Full BOM, two-chassis layout, FifoPi J8–J10 wiring:</strong> <a href="reference/ian-canada-usb.html">Ian Canada USB</a>.</p>
+<div class="mermaid">flowchart TB
+  PC[Computer USB]
+  AM[Amanero]
+  BR[BridgePi]
+  FP[FifoPi Q7 III]
+  BUF[Buffalo DCK D1 D2 GND]
+  PC --> AM
+  AM --> BR
+  BR --> FP
+  FP -->|short I2S| BUF
+</div>
+<hr>
+<h2>Two housings (Pi USB host + Ian Canada in DAC)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>DAC housing</strong></th>
+<th><strong>Streamer housing</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Transformers</strong></td>
+<td>Kit 18011 + 28013</td>
+<td>Separate 18011 or R-core 30 VA 2×9 V (paralleled → Pi 5 V)</td>
+</tr>
+<tr>
+<td><strong>Boards</strong></td>
+<td>Centaur, Placid, Buffalo, Mercury, <strong>Amanero + BridgePi + FifoPi</strong></td>
+<td>Pi + 5 V PSU only</td>
+</tr>
+<tr>
+<td><strong>Link</strong></td>
+<td>Rear USB-B ← streamer; optional coax</td>
+<td>USB to DAC; Ethernet to LAN</td>
+</tr>
+</tbody></table>
+<p><strong>18011 in the DAC:</strong> Black/Red → Centaur; Orange/Yellow → 3.3 V reg → <strong>FifoPi J5</strong>. Amanero from <strong>USB VBUS</strong>. Never load Centaur for the USB stack.</p>
+<p>Detail: <a href="reference/ian-canada-usb.html#two-housings-and-transformer-layout-ian-canada-path">Ian Canada — two housings</a>.</p>
+<hr>
+<h2>Raspberry Pi as USB host (not Digipi)</h2>
+<pre><code>[ Raspberry Pi + Volumio ]
+          │  short USB cable
+          ▼
+┌──────────────────┐
+│  USB front-end   │  Amanero (+ Hermes/Cronus or Ian Canada)
+└──────────────────┘
+          │
+   [ Buffalo DCK / D1 / D2 / GND ]
+</code></pre>
+<p>Use wired Ethernet, bit-perfect USB output (mixer <strong>None</strong>), short USB cable. Digipi HATs are for the <strong>coax</strong> path above, not this path.</p>
+<h3>Improving Pi power — Options A and B</h3>
+<p>Target <strong>5 V / ≥2.5 A</strong> (~5.1 V under load). Do <strong>not</strong> power the Pi from Centaur or the DAC 18011 spare (reserved for FifoPi J5 on the Ian Canada path).</p>
+<pre><code>                    ┌── Option A: bridge + C1 + LM1084 (discrete)
+230 V → F1 → 18011 ─┤
+ (2×9 V parallel)   └── Option B: prefab LT1084 (or S4-HP) PCB
+                                    │
+                                    ▼
+                         F2 → short cable → Pi
+</code></pre>
+<p>Diagrams: <a href="diagrams/pi3-linear-psu.html">index</a> · <a href="diagrams/pi3-linear-psu-a.html">Option A</a> · <a href="diagrams/pi3-linear-psu-b.html">Option B</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Shared</th>
+<th>Spec</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Primary fuse F1</td>
+<td>T160 mA (18011)</td>
+</tr>
+<tr>
+<td>Transformer</td>
+<td>Amplimo 18011 or Audiophonics R-core 30 VA 2×9 V — <strong>parallel</strong> 9 V windings</td>
+</tr>
+<tr>
+<td>Output fuse F2</td>
+<td>T3.15 A on +5 V</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Buffalo wiring (serial)</h2>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Buffalo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BCLK</td>
+<td><strong>DCK</strong></td>
+</tr>
+<tr>
+<td>LRCK / WS</td>
+<td><strong>D1</strong></td>
+</tr>
+<tr>
+<td>DATA</td>
+<td><strong>D2</strong></td>
+</tr>
+<tr>
+<td>GND</td>
+<td><strong>GND</strong></td>
+</tr>
+</tbody></table>
+<p>Leave <strong>SPDIF</strong> unused when serial is active (or dual-wire and select with SW1-1). Leads &lt;15 cm, twisted, away from toroids.</p>
+<p><strong>DIP summary:</strong> SW1-1 <strong>OFF</strong>; SW1-2/3 <strong>ON/ON</strong> = I²S (typical); filters on SW1-6…8 — <a href="reference/dip-switches.html">full tables</a>.</p>
+<hr>
+<h2>Power (do not load Centaur)</h2>
+<p>Centaur is <strong>Buffalo VD only</strong>. USB interface 5 V from:</p>
+<ul>
+<li>second 9 V winding → small 5 V regulator, or  </li>
+<li><strong>USB VBUS</strong> (common for Amanero from Pi/PC)</li>
+</ul>
+<p>Ian Canada <strong>FifoPi J5</strong> wants clean <strong>3.3 V</strong> (≥200 mA, fast start) — see <a href="reference/ian-canada-usb.html">Ian Canada USB</a>.</p>
+<hr>
+<h2>Bring-up order</h2>
+<ol>
+<li>Finish <strong>coax</strong> Stage B/C so Buffalo + Mercury are healthy.  </li>
+<li>Add USB hardware; set serial DIP; confirm <strong>LOCK</strong> at 44.1 / 48 kHz.  </li>
+<li>Only then enable Cronus slave firmware, FifoPi clock upgrades, or Buffalo MCK schemes.</li>
+</ol>
+<hr>
+<h2>Further reading</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ian Canada deep dive</td>
+<td><a href="reference/ian-canada-usb.html">reference/ian-canada-usb.md</a></td>
+</tr>
+<tr>
+<td>DIP switches</td>
+<td><a href="reference/dip-switches.html">reference/dip-switches.md</a></td>
+</tr>
+<tr>
+<td>Cronus / Hermes</td>
+<td>TPA GitHub docs (links above)</td>
+</tr>
+<tr>
+<td>Local Amanero / FifoPi PDFs</td>
+<td><a href="reference/links.html">Links</a></td>
+</tr>
+</tbody></table>
+
+  </main>
+  <footer class="foot">
+    <p>Buffalo III SE Pro + Mercury — Twisted Pear DIY DAC build guide. Mains voltages are lethal — work safely.</p>
+    <p>Public GitHub Pages site · regenerate with <code>npm run build:pages</code></p>
+  </footer>
+</body>
+</html>

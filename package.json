@@ -1,0 +1,12 @@
+{
+  "name": "buffalo-mercury-build",
+  "version": "1.0.0",
+  "description": "Twisted Pear Buffalo III SE Pro + Mercury DAC — DIY build documentation (GitHub Pages).",
+  "private": true,
+  "scripts": {
+    "build:pages": "node scripts/build-pages.js"
+  },
+  "devDependencies": {
+    "marked": "^18.2.0"
+  }
+}

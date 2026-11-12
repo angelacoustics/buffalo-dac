@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Centaur — digital 5 V</title>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Buffalo + Mercury DAC</a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../BUILD.html">Build guide</a>
+      <a href="../inputs.html">S/PDIF &amp; USB</a>
+      <a href="../reference/dip-switches.html">DIP switches</a>
+      <a href="../reference/links.html">Links</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Centaur — digital 5 V</h1>
+<p>← <a href="../index.html">Home</a> · <a href="../BUILD.html">Build guide</a> · <a href="buffalo.html">Buffalo</a></p>
+<p><strong>Role:</strong> High-current <strong>series</strong> regulator → Buffalo <strong>VD</strong> (feeds Trident SR + AVCC SR).<br><strong>Transformer:</strong> one <strong>9 V AC</strong> secondary from Amplimo <strong>18011</strong>.<br><strong>Target:</strong> <strong>5.00–5.10 V</strong> no load; stay <strong>≤ 5.25 V</strong> (Trident inputs ≤ <strong>5 V</strong>).</p>
+<p><img src="../centaur-build/photos/01-pcb-bare-rev-1.0.0.png" alt="Bare PCB"></p>
+<hr>
+<h2>PCB tour</h2>
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Top</td>
+<td>Bridge rectifier, small C1</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td>Electrolytics, TO-220 regulator on heatsink, VR1 (V-ADJ)</td>
+</tr>
+<tr>
+<td>Bottom</td>
+<td>Large reservoir (C3), <strong>AC IN</strong> and <strong>DC_OUT</strong> 2-pin terminals</td>
+</tr>
+</tbody></table>
+<p><img src="../centaur-build/photos/05-reference-fully-assembled.jpg" alt="Assembled reference"></p>
+<p>There is <strong>no</strong> public Centaur BOM PDF — match bag labels to silkscreen, dry-fit before soldering.</p>
+<hr>
+<h2>Assembly tips</h2>
+<ul>
+<li>Bolt regulator to heatsink with thermal paste <strong>before</strong> soldering the TO-220.  </li>
+<li>Observe electrolytic polarity.  </li>
+<li>Fit <strong>two</strong> green 2-pin blocks (AC + DC) if the kit includes them.  </li>
+<li>AC polarity does not matter; DC <strong>+</strong> / <strong>GND</strong> must be verified with a meter before Buffalo.</li>
+</ul>
+<hr>
+<h2>Bench test (no Buffalo)</h2>
+<ol>
+<li>Connect one 18011 secondary to <strong>AC IN</strong>.  </li>
+<li>Power via fused IEC (or bench supply equivalent).  </li>
+<li>Measure <strong>DC_OUT</strong>; trim <strong>VR1</strong> to <strong>5.00–5.10 V</strong>.  </li>
+<li>Optional: dummy load (~10 Ω / 5 W) to check sag.  </li>
+<li>Only then wire to Buffalo <strong>VD / GND</strong>.</li>
+</ol>
+<p><strong>Do not</strong> use Centaur to power USB interfaces, Pi, or FifoPi — see <a href="../inputs.html">S/PDIF &amp; USB</a>.</p>
+
+  </main>
+  <footer class="foot">
+    <p>Buffalo III SE Pro + Mercury — Twisted Pear DIY DAC build guide. Mains voltages are lethal — work safely.</p>
+    <p>Public GitHub Pages site · regenerate with <code>npm run build:pages</code></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="Segoe UI, Arial, sans-serif">
+  <title>Pi 3 full-linear 5.1 V PSU - Option A discrete</title>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { fill: #f7f7f7; stroke: #555; stroke-width: 1.5; }
+      .xfmr { fill: #fdf6e3; stroke: #8a6d3b; stroke-width: 1.5; }
+      .reg { fill: #eef4ff; stroke: #2c5aa0; stroke-width: 1.5; }
+      .pi { fill: #eef7ee; stroke: #2e7d32; stroke-width: 1.5; }
+      .term { fill: #2ecc71; stroke: #1e8449; stroke-width: 1; }
+      .fuse { fill: #fff3cd; stroke: #c9a227; stroke-width: 1.5; }
+      .t { font-size: 12px; fill: #222; }
+      .tb { font-size: 18px; font-weight: 700; fill: #222; }
+      .ts { font-size: 11px; fill: #444; }
+      .tn { font-size: 10px; fill: #666; }
+      .w { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+      .ac { stroke: #c0392b; }
+      .ac2 { stroke: #2980b9; }
+      .dc { stroke: #27ae60; }
+      .gnd { stroke: #555; stroke-dasharray: 5 3; }
+      .note { fill: #f8f9fa; stroke: #adb5bd; stroke-width: 1; }
+    </style>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="900"/>
+
+  <text class="tb" x="40" y="36">Option A - Pi 3 full linear 5.1 V (discrete)</text>
+  <text class="ts" x="40" y="56">IEC + F1 + Amplimo 18011 (2x9 V paralleled) + bridge + C1 + LM1084-ADJ + F2 + micro-USB</text>
+
+  <rect class="box" x="40" y="90" width="140" height="120" rx="6"/>
+  <text class="t" x="55" y="112" font-weight="700">IEC inlet</text>
+  <text class="ts" x="55" y="130">230 V + earth</text>
+  <circle class="term" cx="160" cy="150" r="5"/>
+  <text class="tn" x="120" y="154">L</text>
+  <circle class="term" cx="160" cy="175" r="5"/>
+  <text class="tn" x="120" y="179">N</text>
+  <circle class="term" cx="160" cy="200" r="5"/>
+  <text class="tn" x="112" y="204">PE</text>
+
+  <rect class="fuse" x="220" y="130" width="90" height="40" rx="4"/>
+  <text class="t" x="232" y="155" font-weight="700">F1 T160mA</text>
+  <text class="tn" x="235" y="185">primary</text>
+
+  <rect class="xfmr" x="360" y="80" width="220" height="200" rx="6"/>
+  <text class="t" x="375" y="102" font-weight="700">Amplimo 18011</text>
+  <text class="ts" x="375" y="120">30 VA / 2x9 V</text>
+  <text class="tn" x="375" y="140">Primary: White / White</text>
+  <line x1="380" y1="155" x2="540" y2="155" stroke="#8a6d3b" stroke-width="1.5"/>
+  <text class="ts" x="375" y="175">Sec A: Red - Yellow</text>
+  <text class="ts" x="375" y="193">Sec B: Blue - Grey</text>
+  <text class="tn" x="375" y="215">PARALLEL:</text>
+  <text class="tn" x="375" y="230">Red+Blue -&gt; AC1</text>
+  <text class="tn" x="375" y="245">Yellow+Grey -&gt; AC2</text>
+  <text class="tn" x="375" y="265">(verify polarity with DMM)</text>
+
+  <rect class="box" x="640" y="100" width="130" height="120" rx="6"/>
+  <text class="t" x="655" y="122" font-weight="700">Bridge</text>
+  <text class="ts" x="655" y="140">KBPC5010</text>
+  <text class="ts" x="655" y="158">or 4x Schottky</text>
+  <text class="tn" x="655" y="180">~  ~  +  -</text>
+  <text class="tn" x="655" y="200">&gt;=5 A</text>
+
+  <rect class="box" x="820" y="90" width="150" height="80" rx="6"/>
+  <text class="t" x="835" y="112" font-weight="700">C1 reservoir</text>
+  <text class="ts" x="835" y="130">10 000 uF / 25 V</text>
+  <text class="ts" x="835" y="148">+ 100 nF</text>
+
+  <rect class="reg" x="820" y="200" width="200" height="160" rx="6"/>
+  <text class="t" x="835" y="222" font-weight="700">LM1084-ADJ</text>
+  <text class="ts" x="835" y="240">TO-220 on heatsink</text>
+  <text class="tn" x="835" y="262">Pin1 ADJ | Pin2 OUT | Pin3 IN</text>
+  <text class="tn" x="835" y="280">(front view, tab at back)</text>
+  <text class="ts" x="835" y="305">R1 240 ohm  ADJ-&gt;GND</text>
+  <text class="ts" x="835" y="323">R2 750 ohm  ADJ-&gt;OUT</text>
+  <text class="ts" x="835" y="341">-&gt; ~5.15 V (trim OK)</text>
+
+  <rect class="fuse" x="820" y="400" width="120" height="50" rx="4"/>
+  <text class="t" x="835" y="422" font-weight="700">F2 T3.15 A</text>
+  <text class="tn" x="835" y="440">on +5 V</text>
+
+  <rect class="box" x="970" y="395" width="140" height="60" rx="6"/>
+  <text class="t" x="985" y="418" font-weight="700">DC out 5.1 V</text>
+  <text class="ts" x="985" y="438">jack or pigtail</text>
+
+  <rect class="pi" x="820" y="500" width="290" height="100" rx="6"/>
+  <text class="t" x="835" y="525" font-weight="700">Raspberry Pi 3</text>
+  <text class="ts" x="835" y="545">micro-USB power in</text>
+  <text class="ts" x="835" y="565">short thick cable</text>
+  <text class="tn" x="835" y="585">Volumio | Ethernet | USB -&gt; Amanero</text>
+
+  <path class="w ac" d="M160 150 H220"/>
+  <path class="w ac" d="M310 150 H375"/>
+  <text class="tn" x="320" y="142" fill="#c0392b">White (L)</text>
+  <path class="w ac2" d="M160 175 H375"/>
+  <text class="tn" x="250" y="198" fill="#2980b9">White (N)</text>
+
+  <path class="w gnd" d="M160 200 H200 V70 H1100 V860 H40 V200"/>
+  <text class="tn" x="50" y="75">PE -&gt; chassis earth (alu box)</text>
+
+  <path class="w ac" d="M580 200 H640" marker-end="url(#arr)"/>
+  <text class="tn" x="585" y="192" fill="#c0392b">AC1 Red+Blue</text>
+  <path class="w ac2" d="M580 230 H640" marker-end="url(#arr)"/>
+  <text class="tn" x="585" y="250" fill="#2980b9">AC2 Yel+Grey</text>
+
+  <path class="w dc" d="M770 140 H820" marker-end="url(#arr)"/>
+  <text class="tn" x="775" y="132" fill="#27ae60">+</text>
+  <path class="w gnd" d="M770 190 H800 V250 H820"/>
+
+  <path class="w dc" d="M895 170 V200" marker-end="url(#arr)"/>
+  <text class="tn" x="905" y="190" fill="#27ae60">VIN</text>
+
+  <path class="w dc" d="M920 360 V400" marker-end="url(#arr)"/>
+  <path class="w dc" d="M940 425 H970" marker-end="url(#arr)"/>
+  <path class="w dc" d="M1040 455 V500" marker-end="url(#arr)"/>
+  <text class="tn" x="1050" y="480" fill="#27ae60">+5.1 V</text>
+
+  <path class="w gnd" d="M900 360 V470 H1000"/>
+  <text class="tn" x="910" y="465">GND -&gt; jack - -&gt; Pi GND</text>
+
+  <rect class="note" x="40" y="320" width="320" height="280" rx="6"/>
+  <text class="t" x="55" y="345" font-weight="700">Build notes (Option A)</text>
+  <text class="ts" x="55" y="370">1. Own box - not Buffalo Centaur / 18011.</text>
+  <text class="ts" x="55" y="390">2. Parallel secondaries only after polarity check:</text>
+  <text class="tn" x="70" y="408">AC between joined pairs ~9 V; near 0 V = reversed.</text>
+  <text class="ts" x="55" y="432">3. Heatsink for ~8-12 W on LM1084.</text>
+  <text class="ts" x="55" y="452">4. Set 5.10-5.15 V with Pi playing.</text>
+  <text class="ts" x="55" y="472">5. Measure at Pi end of cable.</text>
+  <text class="ts" x="55" y="492">6. No USB HDD on Pi; Ethernet only.</text>
+  <text class="ts" x="55" y="512">7. If feeding GPIO 5V instead of micro-USB:</text>
+  <text class="tn" x="70" y="530">keep F2; GPIO bypasses Pi polyfuse.</text>
+  <text class="ts" x="55" y="554">8. Raw DC after bridge ~ 11-13 V.</text>
+  <text class="ts" x="55" y="574">9. Keep cable to Pi short and thick.</text>
+
+  <rect class="note" x="40" y="620" width="740" height="250" rx="6"/>
+  <text class="t" x="55" y="645" font-weight="700">LM1084 connection (simplified)</text>
+  <text class="ts" x="55" y="680">VIN (pin3) &lt;- C1+</text>
+  <text class="ts" x="55" y="700">OUT (pin2) -&gt; F2 -&gt; +5.1 V jack</text>
+  <text class="ts" x="55" y="720">ADJ (pin1) -&gt; R1 (240 ohm) -&gt; GND</text>
+  <text class="ts" x="55" y="740">ADJ (pin1) -&gt; R2 (750 ohm) -&gt; OUT</text>
+  <text class="ts" x="55" y="760">Cout 100-470 uF + 100 nF at OUT</text>
+  <text class="ts" x="55" y="780">All GNDs: bridge - | C1- | R1 | jack - | chassis (star near C1-)</text>
+  <text class="tn" x="55" y="815">Vout ~ 1.25 x (1 + R2/R1) -&gt; 240 / 750 ohm ~ 5.15 V</text>
+  <text class="tn" x="55" y="835">Optional: 500 ohm trimmer in series with R2 for exact set under load</text>
+  <text class="tn" x="55" y="855">See Option B diagram for prefab PCB path (same transformer).</text>
+
+  <rect class="note" x="820" y="640" width="290" height="230" rx="6"/>
+  <text class="t" x="835" y="665" font-weight="700">Wire legend</text>
+  <line class="w ac" x1="835" y1="690" x2="900" y2="690"/>
+  <text class="ts" x="910" y="694">AC live / sec A</text>
+  <line class="w ac2" x1="835" y1="720" x2="900" y2="720"/>
+  <text class="ts" x="910" y="724">AC neutral / sec B</text>
+  <line class="w dc" x1="835" y1="750" x2="900" y2="750"/>
+  <text class="ts" x="910" y="754">DC +</text>
+  <line class="w gnd" x1="835" y1="780" x2="900" y2="780"/>
+  <text class="ts" x="910" y="784">GND / PE</text>
+  <text class="tn" x="835" y="820">Power is remaining Pi upgrade</text>
+  <text class="tn" x="835" y="840">(Ethernet / USB / Volumio OK).</text>
+</svg>

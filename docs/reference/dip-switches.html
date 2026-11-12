@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buffalo III SE Pro — DIP switches (SW1 / SW2)</title>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Buffalo + Mercury DAC</a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../BUILD.html">Build guide</a>
+      <a href="../inputs.html">S/PDIF &amp; USB</a>
+      <a href="../reference/dip-switches.html">DIP switches</a>
+      <a href="../reference/links.html">Links</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Buffalo III SE Pro — DIP switches (SW1 / SW2)</h1>
+<p>← <a href="../index.html">Home</a> · <a href="../BUILD.html">Build</a> · <a href="../inputs.html">Inputs</a> · <a href="../modules/buffalo.html">Buffalo</a></p>
+<p>On-board firmware (ATtiny85) reads <strong>SW1</strong> and <strong>SW2</strong> at power-up. Set switches, <strong>power-cycle</strong>, then check <strong>LOCK</strong>.</p>
+<p><strong>Upstream tables:</strong> <a href="https://github.com/twistedpearaudio/Buffalo-III-SE-Pro-On-Board-Firmware">Buffalo III SE Pro on-board firmware</a></p>
+<hr>
+<h2>How ON / OFF work</h2>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Electrical</th>
+<th>Logic</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>OFF</strong></td>
+<td>Open</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td><strong>ON</strong></td>
+<td>Closed to GND</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody></table>
+<p>Use the silkscreen <strong>ON</strong> arrow — the two blocks are rotated differently on the PCB.</p>
+<hr>
+<h2>Quick presets</h2>
+<h3>Coax S/PDIF (default)</h3>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SW1-1</strong></td>
+<td><strong>ON</strong> (S/PDIF)</td>
+</tr>
+<tr>
+<td><strong>SW1-2…5</strong></td>
+<td>Ignored for S/PDIF</td>
+</tr>
+<tr>
+<td><strong>SW1-6…8</strong></td>
+<td>Filter — try <strong>ON, ON, ON</strong> (fast linear) or <strong>ON, ON, OFF</strong> (apodizing)</td>
+</tr>
+<tr>
+<td><strong>SW2</strong></td>
+<td>Factory defaults fine for coax</td>
+</tr>
+</tbody></table>
+<h3>USB / I²S serial</h3>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SW1-1</strong></td>
+<td><strong>OFF</strong> (serial)</td>
+</tr>
+<tr>
+<td><strong>SW1-2 / 3</strong></td>
+<td><strong>ON / ON</strong> = <strong>I²S</strong> (typical Amanero)</td>
+</tr>
+<tr>
+<td><strong>SW1-4 / 5</strong></td>
+<td><strong>ON / ON</strong> = 32-bit (common)</td>
+</tr>
+<tr>
+<td><strong>SW1-6…8</strong></td>
+<td>Same filters as coax</td>
+</tr>
+<tr>
+<td><strong>SW2</strong></td>
+<td>Automute, OSF, IIR, DPLL — tune if needed</td>
+</tr>
+</tbody></table>
+<h3>Dual wiring</h3>
+<p>Wire both coax and I²S pads if desired; drive <strong>one</strong> source; toggle <strong>SW1-1</strong>.</p>
+<hr>
+<h2>Example board (photo reference)</h2>
+<p>A typical assembled board set for coax + brickwall:</p>
+<p><strong>SW1:</strong> 1–2 <strong>ON</strong>, 3–8 <strong>OFF</strong> → S/PDIF, brickwall filter.<br><strong>SW2:</strong> 3–4 <strong>ON</strong>, rest <strong>OFF</strong>.</p>
+<p><img src="../buffalo-build/photos/06-sw1-dip-switch.jpg" alt="SW1"></p>
+<p><img src="../buffalo-build/photos/07-sw2-dip-switch.jpg" alt="SW2"></p>
+<p>If LOCK is solid, leave SW2. If lock is marginal, try DPLL default: SW2-5…8 all <strong>ON</strong>.</p>
+<hr>
+<h2>SW1 — full table</h2>
+<h3>Position 1 — input</h3>
+<table>
+<thead>
+<tr>
+<th>SW1-1</th>
+<th>ON</th>
+<th>OFF</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Input</td>
+<td><strong>S/PDIF</strong></td>
+<td><strong>SERIAL</strong> (DCK/D1/D2)</td>
+</tr>
+</tbody></table>
+<h3>Positions 2–3 — PCM format (serial only)</h3>
+<table>
+<thead>
+<tr>
+<th>SW1-2</th>
+<th>SW1-3</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ON</td>
+<td>ON</td>
+<td><strong>I²S</strong></td>
+</tr>
+<tr>
+<td>OFF</td>
+<td>ON</td>
+<td>LJ</td>
+</tr>
+<tr>
+<td>ON</td>
+<td>OFF</td>
+<td>I²S</td>
+</tr>
+<tr>
+<td>OFF</td>
+<td>OFF</td>
+<td>RJ</td>
+</tr>
+</tbody></table>
+<h3>Positions 4–5 — word length (serial only)</h3>
+<table>
+<thead>
+<tr>
+<th>SW1-4</th>
+<th>SW1-5</th>
+<th>Length</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ON</td>
+<td>ON</td>
+<td>32-bit</td>
+</tr>
+<tr>
+<td>OFF</td>
+<td>ON</td>
+<td>24-bit</td>
+</tr>
+<tr>
+<td>ON</td>
+<td>OFF</td>
+<td>16-bit</td>
+</tr>
+<tr>
+<td>OFF</td>
+<td>OFF</td>
+<td>32-bit</td>
+</tr>
+</tbody></table>
+<h3>Positions 6–8 — filter selection</h3>
+<table>
+<thead>
+<tr>
+<th>SW1-6</th>
+<th>SW1-7</th>
+<th>SW1-8</th>
+<th>Filter</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ON</td>
+<td>ON</td>
+<td>ON</td>
+<td>Fast roll-off, <strong>linear</strong> phase</td>
+</tr>
+<tr>
+<td>OFF</td>
+<td>ON</td>
+<td>ON</td>
+<td>Slow roll-off, linear</td>
+</tr>
+<tr>
+<td>ON</td>
+<td>OFF</td>
+<td>ON</td>
+<td>Fast roll-off, <strong>minimum</strong> phase</td>
+</tr>
+<tr>
+<td>OFF</td>
+<td>OFF</td>
+<td>ON</td>
+<td>Slow roll-off, minimum</td>
+</tr>
+<tr>
+<td>ON</td>
+<td>ON</td>
+<td>OFF</td>
+<td>Apodizing fast, linear</td>
+</tr>
+<tr>
+<td>OFF</td>
+<td>ON</td>
+<td>OFF</td>
+<td>Reserved</td>
+</tr>
+<tr>
+<td>ON</td>
+<td>OFF</td>
+<td>OFF</td>
+<td>Hybrid fast, minimum</td>
+</tr>
+<tr>
+<td>OFF</td>
+<td>OFF</td>
+<td>OFF</td>
+<td>Brickwall</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>SW2 — full table</h2>
+<h3>Position 1 — automute</h3>
+<table>
+<thead>
+<tr>
+<th>SW2-1</th>
+<th>ON</th>
+<th>OFF</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Automute</td>
+<td>DISABLE</td>
+<td>ENABLE</td>
+</tr>
+</tbody></table>
+<h3>Position 2 — OSF</h3>
+<table>
+<thead>
+<tr>
+<th>SW2-2</th>
+<th>ON</th>
+<th>OFF</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OSF</td>
+<td>ENABLED</td>
+<td>DISABLED</td>
+</tr>
+</tbody></table>
+<h3>Positions 3–4 — IIR bandwidth (@ 44.1 kHz)</h3>
+<table>
+<thead>
+<tr>
+<th>SW2-3</th>
+<th>SW2-4</th>
+<th>Bandwidth</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ON</td>
+<td>ON</td>
+<td>47.44 kHz</td>
+</tr>
+<tr>
+<td>OFF</td>
+<td>ON</td>
+<td>50 kHz</td>
+</tr>
+<tr>
+<td>ON</td>
+<td>OFF</td>
+<td>60 kHz</td>
+</tr>
+<tr>
+<td>OFF</td>
+<td>OFF</td>
+<td>70 kHz</td>
+</tr>
+</tbody></table>
+<h3>Positions 5–8 — DPLL bandwidth</h3>
+<p><strong>ON = 0</strong>, <strong>OFF = 1</strong>; SW2-5 = low bit. <code>0000</code> (all ON) = firmware default; <code>1111</code> (all OFF) = widest.</p>
+<hr>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>No LOCK (coax)</td>
+<td>SW1-1 ON; 75 Ω path; DPLL default</td>
+</tr>
+<tr>
+<td>No LOCK (USB)</td>
+<td>SW1-1 OFF; SW1-2/3 match interface; interface playing</td>
+</tr>
+<tr>
+<td>Thin / wrong sound</td>
+<td>Word length SW1-4/5; filter SW1-6…8</td>
+</tr>
+<tr>
+<td>Unexpected mute</td>
+<td>SW2-1 automute</td>
+</tr>
+</tbody></table>
+
+  </main>
+  <footer class="foot">
+    <p>Buffalo III SE Pro + Mercury — Twisted Pear DIY DAC build guide. Mains voltages are lethal — work safely.</p>
+    <p>Public GitHub Pages site · regenerate with <code>npm run build:pages</code></p>
+  </footer>
+</body>
+</html>

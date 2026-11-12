@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Publish on GitHub Pages</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Buffalo + Mercury DAC</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="BUILD.html">Build guide</a>
+      <a href="inputs.html">S/PDIF &amp; USB</a>
+      <a href="reference/dip-switches.html">DIP switches</a>
+      <a href="reference/links.html">Links</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Publish these docs on GitHub Pages</h1>
+<p><strong>Buffalo III SE Pro + Mercury DAC</strong> — DIY build manual (coax S/PDIF, optional USB / Ian Canada).</p>
+<p>The static site is generated into the <strong><code>docs/</code></strong> folder from Markdown in <strong><code>publish/</code></strong>. Vendor PDFs already in <code>docs/</code> are <strong>preserved</strong>.</p>
+<h2>1. Build the site locally (after doc edits)</h2>
+<pre><code class="language-powershell">cd C:\Users\JanHerman\Downloads\buffalo-mercury-build
+npm install
+npm run build:pages
+</code></pre>
+<p>That refreshes HTML under <code>docs/</code> from <code>publish/</code>, copies diagrams and photos, and leaves <code>*.pdf</code> alone. Then commit and push.</p>
+<h2>2. Turn on GitHub Pages</h2>
+<ol>
+<li>Push this repo to GitHub (public or private with Pages enabled).</li>
+<li>Repo → <strong>Settings</strong> → <strong>Pages</strong>.</li>
+<li><strong>Build and deployment</strong>:<ul>
+<li>Source: <strong>Deploy from a branch</strong></li>
+<li>Branch: <strong><code>main</code></strong> (or <code>master</code>)</li>
+<li>Folder: <strong><code>/docs</code></strong></li>
+</ul>
+</li>
+<li>Save. Wait 1–2 minutes.</li>
+</ol>
+<h2>3. Share the URL</h2>
+<p>After Pages is enabled:</p>
+<p><code>https://YOURUSER.github.io/YOUR-REPO/</code></p>
+<p>Useful entry points:</p>
+<ul>
+<li>Home: <code>/</code></li>
+<li>Workshop guide: <code>/BUILD.html</code></li>
+<li>S/PDIF &amp; USB: <code>/inputs.html</code></li>
+<li>DIP switches: <code>/reference/dip-switches.html</code></li>
+<li>Ian Canada USB: <code>/reference/ian-canada-usb.html</code></li>
+</ul>
+<h2>Notes</h2>
+<ul>
+<li>The site is <strong>public</strong> when the repo (or Pages) is public.</li>
+<li>Edit Markdown under <strong><code>publish/</code></strong> (not the generated HTML), then run <code>npm run build:pages</code> again.</li>
+<li>Private workshop logs (<code>HANDOFF.md</code>, Placid session notes, <code>BUILD-LOG.md</code>) are <strong>not</strong> published.</li>
+<li>Do not delete vendor PDFs in <code>docs/</code> — the build script is written to keep them.</li>
+</ul>
+
+  </main>
+  <footer class="foot">
+    <p>Buffalo III SE Pro + Mercury — Twisted Pear DIY DAC build guide. Mains voltages are lethal — work safely.</p>
+    <p>Public GitHub Pages site · regenerate with <code>npm run build:pages</code></p>
+  </footer>
+</body>
+</html>
