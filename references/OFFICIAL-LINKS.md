@@ -13,6 +13,7 @@ Use these when you need the latest HTML manuals or PDFs that are not in `docs/`.
 | **Buffalo DIP switches (this repo)** | [`BUFFALO-DIP-SWITCHES.md`](BUFFALO-DIP-SWITCHES.md) — SW1/SW2 tables, coax vs USB presets |
 | **Optional USB input (this repo)** | [`OPTIONAL-USB-INPUT.md`](OPTIONAL-USB-INPUT.md) — coax vs USB, Amanero/Hermes/Cronus, Buffalo pads |
 | **USB Ian Canada / Audiophonics (this repo)** | [`USB-IAN-CANADA-AUDIOPHONICS.md`](USB-IAN-CANADA-AUDIOPHONICS.md) — BridgePi + FifoPi; [**two housings / 18011 layout**](USB-IAN-CANADA-AUDIOPHONICS.md#two-housings-and-transformer-layout-ian-canada-path) |
+| **Pi 3B + FifoPi Q3 → Buffalo (this repo)** | [`FIFOPI-Q3-PI3B-BUFFALO.md`](FIFOPI-Q3-PI3B-BUFFALO.md) |
 | Audiophonics — Amanero | https://www.audiophonics.fr/en/194_amanero |
 | Audiophonics — Ian Canada | https://www.audiophonics.fr/en/227_ian-canada |
 | Audiophonics — FifoPi Q7 III | https://www.audiophonics.fr/en/interface-modules/ian-canada-fifopi-q7-iii-p-18656.html |
@@ -72,6 +73,8 @@ Local copies: [`../docs/Amplimo_18011_datasheet.pdf`](../docs/Amplimo_18011_data
 | Document | Local file |
 |----------|------------|
 | FifoPi Q7 III user manual | [`../docs/IanCanada-FifoPi-Q7-III-manual.pdf`](../docs/IanCanada-FifoPi-Q7-III-manual.pdf) |
+| FifoPi Q3 Ultimate user manual v3.2 | [`../docs/IanCanada-FifoPi-Q3-Ultimate-Manual-V3.2.pdf`](../docs/IanCanada-FifoPi-Q3-Ultimate-Manual-V3.2.pdf) · [GitHub](https://github.com/iancanada/DocumentDownload/blob/master/FifoPi/FifoPiQ3/FifoPiQ3UltimateManualV3.2.pdf) |
+| FifoPi Q3 / Q7 / FifoPiMa comparison | [`../docs/IanCanada-FifoPi-Comparison.pdf`](../docs/IanCanada-FifoPi-Comparison.pdf) |
 | BridgePi user manual | [`../docs/IanCanada-BridgePi-users-manual.pdf`](../docs/IanCanada-BridgePi-users-manual.pdf) |
 | Amanero Combo384 datasheet (rev D) | [`../docs/Amanero-combo384-datasheet-D.pdf`](../docs/Amanero-combo384-datasheet-D.pdf) |
 | Amanero Combo384 USB section schematic | [`../docs/Amanero-combo384-USB-section-schematic-B.pdf`](../docs/Amanero-combo384-USB-section-schematic-B.pdf) |

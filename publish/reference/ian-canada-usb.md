@@ -52,7 +52,7 @@ flowchart TB
 
 ## Two housings and transformer layout
 
-Recommended: **DAC chassis** + **Pi streamer chassis**. The Pi gets its **own** 30 VA transformer (see [Inputs — Pi PSU](../inputs.md#improving-pi-power--options-a-and-b)).
+Recommended: **DAC chassis** + **Pi streamer chassis**. The Pi gets its **own** 30 VA transformer — build guide: [Pi streamer housing](../pi-streamer.md).
 
 ```mermaid
 flowchart TB

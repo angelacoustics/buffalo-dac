@@ -19,9 +19,13 @@
 |-------|-----|
 | Amanero | https://www.audiophonics.fr/en/194_amanero |
 | Ian Canada | https://www.audiophonics.fr/en/227_ian-canada |
+| FifoPi Q3 Ultimate | https://www.audiophonics.fr/en/interface-modules/ian-canada-fifopi-q3-ultimate-fifo-reclocker-module-p-12151.html |
 | FifoPi Q7 III | https://www.audiophonics.fr/en/interface-modules/ian-canada-fifopi-q7-iii-p-18656.html |
 | BridgePi | https://www.audiophonics.fr/en/diy-kits-and-boards/ian-canada-bridgepi-p-14709.html |
 | Digipi+ PRO | https://www.audiophonics.fr/en/dac-and-interface-modules/audiophonics-digipi-pro-digital-interface-wm8804-for-raspberry-pi-p-12150.html |
+| R-core 30 VA 2×9 V (Pi streamer) | https://www.audiophonics.fr/en/r-core-transformers/r-core-transformer-30va-2x9v-p-8541.html |
+| LT1084 linear PSU module (Pi) | https://www.audiophonics.fr/en/diy-kits-and-boards/linear-power-supply-module-dc-with-heat-slug-lt1084-12v-195v-25a-p-11645.html |
+| PSU S4-HP (Pi) | https://www.audiophonics.fr/en/diy-kits-and-boards/audiophonics-psu-s4-hp-linear-power-supply-module-dc-micrel29752-p-10435.html |
 
 ## Amplimo
 
@@ -49,6 +53,8 @@
 | [Amplimo_28013_datasheet.pdf](../Amplimo_28013_datasheet.pdf) | 50 VA 2×15 V |
 | [onsemi-MJF122-MJF127-datasheet.pdf](../onsemi-MJF122-MJF127-datasheet.pdf) | Placid TO-220 |
 | [IanCanada-FifoPi-Q7-III-manual.pdf](../IanCanada-FifoPi-Q7-III-manual.pdf) | FifoPi Q7 III |
+| [IanCanada-FifoPi-Q3-Ultimate-Manual-V3.2.pdf](../IanCanada-FifoPi-Q3-Ultimate-Manual-V3.2.pdf) | FifoPi Q3 Ultimate v3.2 |
+| [IanCanada-FifoPi-Comparison.pdf](../IanCanada-FifoPi-Comparison.pdf) | Q3 vs Q7 vs FifoPiMa |
 | [IanCanada-BridgePi-users-manual.pdf](../IanCanada-BridgePi-users-manual.pdf) | BridgePi |
 | [Amanero-combo384-datasheet-D.pdf](../Amanero-combo384-datasheet-D.pdf) | Combo384 |
 | [Amanero-combo384-USB-section-schematic-B.pdf](../Amanero-combo384-USB-section-schematic-B.pdf) | USB section schematic |
@@ -61,6 +67,9 @@
 |------|--------|
 | [Build guide](../BUILD.md) | Workshop sequence |
 | [S/PDIF & USB](../inputs.md) | Inputs |
+| [Pi streamer housing](../pi-streamer.md) | Second box, trafo, linear PSU A/B |
+| [Pi PSU diagrams](../diagrams/pi3-linear-psu.html) | Option A/B wiring (interactive) |
 | [Ian Canada USB](ian-canada-usb.md) | Audiophonics stack |
+| [FifoPi Q3 + Pi 3B](fifopi-q3-pi3b.md) | GPIO + U.FL to Buffalo |
 | [DIP switches](dip-switches.md) | SW1 / SW2 |
 | [System wiring](../diagrams/system-wiring.html) | Interactive diagram |

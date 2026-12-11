@@ -38,7 +38,8 @@ This site is a **manual and reference** for builders. It covers assembly order, 
 | Page | Use when |
 |------|----------|
 | **[Build guide](BUILD.md)** | Workshop sequence — populate, wire, staged power-up |
-| **[S/PDIF & USB](inputs.md)** | Coax, Digipi streamer, Amanero / Hermes / Cronus, Ian Canada, Pi |
+| **[S/PDIF & USB](inputs.md)** | Coax, Digipi, Amanero / Hermes / Cronus, Ian Canada |
+| **[Pi streamer housing](pi-streamer.md)** | Second chassis, trafo, linear PSU Options A/B, Digipi or USB host |
 | **[DIP switches](reference/dip-switches.md)** | SW1 / SW2 presets and firmware tables |
 | **[Ian Canada USB](reference/ian-canada-usb.md)** | Audiophonics stack, two chassis, BOM |
 | **[Links & manuals](reference/links.md)** | Official docs and local PDFs |

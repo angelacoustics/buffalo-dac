@@ -1,0 +1,112 @@
+# Pi 3B + FifoPi Q3 → Buffalo III SE Pro (GPIO + U.FL)
+
+← [Home](../README.md) · [S/PDIF & USB](../inputs.md) · [Ian Canada Q7 + USB](ian-canada-usb.md) · [Pi streamer](../pi-streamer.md) · [DIP switches](dip-switches.md)
+
+**Ian Canada manual (v3.2, Sep 2020):** [FifoPi Q3 Ultimate PDF](../IanCanada-FifoPi-Q3-Ultimate-Manual-V3.2.pdf) · [FifoPi comparison PDF](../IanCanada-FifoPi-Comparison.pdf) · [GitHub source](https://github.com/iancanada/DocumentDownload/tree/master/FifoPi/FifoPiQ3)
+
+**Also in repo (Markdown):** [`references/FIFOPI-Q3-PI3B-BUFFALO.md`](../../references/FIFOPI-Q3-PI3B-BUFFALO.md) — full workshop notes including LT1075 power.
+
+---
+
+## UTS vs GPIO
+
+**UTS** is between **Ian Canada boards**, not Pi → FifoPi. **Pi 3B + Q3** = **40-pin GPIO** (stack or ≤15 cm ribbon). **Q3 → Buffalo** = **U.FL** (**J8–J10**), not UTS.
+
+| Q3 vs Q7 (comparison manual) | Q3 | Q7 III |
+|--------------------------------|-----|--------|
+| PCM / DSD | 768 kHz / DSD1024 | 768 kHz / DSD1024 |
+| Isolator | Built-in | Built-in |
+| Pi driver | **None** (transparent) | **None** (transparent) |
+| MonitorPi control | Display only | Full control |
+| UTS / ReceiverPi | USB path option | Yes |
+
+---
+
+## Quick-start (Ian Canada §E) — Pi 3B only
+
+1. Stack Q3 on Pi (**11 mm** standoffs). **No** DAC HAT on top — Buffalo is **external**.
+2. **J5** ← **3.3 V** clean (≥200 mA; LiFePO4 / ultracap preferred).
+3. **J3** ← **5 V** ≥2 A **or** Pi micro-USB — **one method only** (GPIO back-feed recommended).
+4. Volumio/moOde: **Generic I2S** or **HiFiBerry DAC+ Pro**; bit-perfect.
+5. **U.FL** → Buffalo **DCK / D1 / D2 / GND**; **SW1-1 OFF** on Buffalo.
+6. Watch Q3 **D1 LOCK** and Buffalo **LOCK** before high rates / DSD.
+
+---
+
+## U.FL → Buffalo pads
+
+| Q3 (manual §F) | Signal | Buffalo |
+|----------------|--------|---------|
+| **J8** | SCK | **DCK** |
+| **J9** | LRCK or D1 (DSD) | **D1** |
+| **J10** | SD or D2 (DSD) | **D2** |
+| Coax shields | GND | **GND** |
+| **J6, J11** MCLK | Master clock | **Open** (async ES9038 + on-board 100 MHz) |
+
+Leads **≤10–15 cm**; shields to Buffalo **G** next to serial pads.
+
+---
+
+## GPIO audio (manual §F, connector J1)
+
+| Pin | Q3 (from Pi) | Pi 3B |
+|-----|--------------|-------|
+| 12 | SCK in | Pin 12, GPIO 18 |
+| 35 | LRCK in | Pin 35, GPIO 19 |
+| 40 | SD in | Pin 40, GPIO 21 |
+
+**J2:** non-isolated GPIO (MonitorPi optional). **J7:** isolated HAT GPIO — unused with external Buffalo.
+
+---
+
+## Q3 jumper S1 (bottom) — ES9038PRO
+
+| S1 | Default | Buffalo |
+|----|---------|---------|
+| **1 DoP** | OFF = FifoPi decodes DoP | **ON** to disable FifoPi DoP → use **ES9038 internal DoP** (manual §G) |
+| **2 16→32 bit** | OFF | Leave **OFF** for 9038 32-bit I²S |
+
+---
+
+## Power (manual §F + streamer Option C)
+
+| Rail | Spec | Source |
+|------|------|--------|
+| **J5** | 3.3 V, ≥200 mA, fast start; ~100 mA typ @ 45/49 MHz XOs | Clean supply in **streamer** — **not** LT1075 |
+| **J3** | 5 V, ≥2 A, **correct polarity** | LT1075 buck or linear — [Pi streamer § Option C](../pi-streamer.md) |
+| Buffalo **VD** | ~5 V | DAC **Centaur** only |
+
+Ian Canada Q3 v3.2: clean side **LDOs removed** — battery/ultracap can connect **direct** to **J5**.
+
+---
+
+## LEDs (manual §H)
+
+| LED | Lit = |
+|-----|--------|
+| **D1** | FifoPi **LOCK** |
+| **D2** | FIFO **empty** (troubleshoot) |
+| **D5–D7** | Input PCM / DSD / DoP |
+| **D8–D9** | XO2 / XO1 is MCLK |
+
+---
+
+## Clocks (manual §I)
+
+Use **XO1** and/or **XO2** (3.3 V DIP or SMT on adapter). Minimum one XO; two XOs must be from **different** 44.1 vs 48 MHz **groups**. Stock XOs are for bring-up; upgrade for serious use. **Warm up** XOs before judging sound.
+
+---
+
+## Pi software
+
+No FifoPi kernel driver. Disable resampling and software volume. Coordinate **DoP** with **S1-1**.
+
+---
+
+## Bring-up
+
+1. Coax Buffalo proven (**SW1-1 ON**).  
+2. Streamer: **J5** 3.3 V, **J3** 5 V, Q3 stacked, **D1 LOCK** at 44.1/48 kHz.  
+3. U.FL to Buffalo, **SW1-1 OFF**, confirm **LOCK**.  
+
+**Risks:** shared J3/J5 PSU, J3 polarity, slow J5 soft-start, Buffalo **SW1-2/3** I²S mismatch, wrong **S1-1** for DoP.

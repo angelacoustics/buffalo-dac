@@ -76,6 +76,7 @@ C:\Users\JanHerman\Downloads\buffalo-mercury-build
 | [`references/BUFFALO-DIP-SWITCHES.md`](references/BUFFALO-DIP-SWITCHES.md) | Buffalo **SW1/SW2**: coax vs USB, full firmware tables |
 | [`references/USB-IAN-CANADA-AUDIOPHONICS.md`](references/USB-IAN-CANADA-AUDIOPHONICS.md) | Audiophonics-orderable USB stack (Amanero + BridgePi + FifoPi) |
 | [`references/DEFERRED-USB-PI-ASSEMBLY-PLAN.md`](references/DEFERRED-USB-PI-ASSEMBLY-PLAN.md) | **Deferred** — USB build checklist; **two-chassis trafo map:** [`USB-IAN-CANADA-AUDIOPHONICS.md#two-housings-and-transformer-layout-ian-canada-path`](references/USB-IAN-CANADA-AUDIOPHONICS.md#two-housings-and-transformer-layout-ian-canada-path) |
+| [`references/FIFOPI-Q3-PI3B-BUFFALO.md`](references/FIFOPI-Q3-PI3B-BUFFALO.md) | **Planned streamer** — Pi 3B + FifoPi Q3 (GPIO), U.FL to Buffalo, LT1075 dirty + J5 clean; manual: [`docs/IanCanada-FifoPi-Q3-Ultimate-Manual-V3.2.pdf`](docs/IanCanada-FifoPi-Q3-Ultimate-Manual-V3.2.pdf) |
 
 **No public PDF found:** Mercury V1.1 manual, Centaur manual.
 

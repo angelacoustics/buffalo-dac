@@ -48,7 +48,8 @@ Keep the chassis run short. Power-cycle after DIP changes. Bring up with a known
 | **Product** | Audiophonics [Digipi+ PRO](https://www.audiophonics.fr/en/dac-and-interface-modules/audiophonics-digipi-pro-digital-interface-wm8804-for-raspberry-pi-p-12150.html) (~€22) |
 | **Firmware** | **SW1-1 ON** — same as any other coax source |
 | **Pi software** | Volumio/moOde: I²S driver **HiFiBerry Digi+ Pro** |
-| **Pi power** | Own linear PSU — [Options A/B](#improving-pi-power--options-a-and-b) — **not** Centaur |
+| **Pi power** | Own linear PSU in a **second chassis** — [Pi streamer guide](pi-streamer.md) — **not** Centaur |
+| **Wiring** | Coax centre → **SPDIF**, shield → **GND**; **75 Ω** cable |
 
 This path does **not** need Amanero or Ian Canada boards inside the DAC.
 
@@ -105,6 +106,14 @@ With Cronus, plan for Amanero **slave** firmware. Start with simple USB + Buffal
 
 ---
 
+## Pi 3B + FifoPi Q3 → Buffalo (GPIO, not UTS)
+
+Neither **FifoPi Q3** nor **Pi 3B** has **UTS**. Stack Q3 on the **40-pin GPIO**, reclocks on the Pi, run **U.FL** between the **streamer chassis** and Buffalo **DCK / D1 / D2 / GND**. **J5** (3.3 V clean) and **J3** (5 V dirty — e.g. **LT1075** buck from a **9 V** trafo) live in the **streamer** box; the DAC **18011** spare is **not** used for FifoPi in this layout.
+
+**Full guide:** [FifoPi Q3 + Pi 3B](reference/fifopi-q3-pi3b.md) · [Pi streamer PSU Option C](pi-streamer.md).
+
+---
+
 ## Audiophonics / Ian Canada alternative
 
 Audiophonics stocks **Amanero** but **not** Hermes/Cronus. Equivalent DIY path:
@@ -144,6 +153,8 @@ flowchart TB
 
 **18011 in the DAC:** Black/Red → Centaur; Orange/Yellow → 3.3 V reg → **FifoPi J5**. Amanero from **USB VBUS**. Never load Centaur for the USB stack.
 
+**Build the streamer box:** full PSU, trafo, and layout — **[Pi streamer housing](pi-streamer.md)**.
+
 Detail: [Ian Canada — two housings](reference/ian-canada-usb.md#two-housings-and-transformer-layout-ian-canada-path).
 
 ---
@@ -163,26 +174,7 @@ Detail: [Ian Canada — two housings](reference/ian-canada-usb.md#two-housings-a
 
 Use wired Ethernet, bit-perfect USB output (mixer **None**), short USB cable. Digipi HATs are for the **coax** path above, not this path.
 
-### Improving Pi power — Options A and B
-
-Target **5 V / ≥2.5 A** (~5.1 V under load). Do **not** power the Pi from Centaur or the DAC 18011 spare (reserved for FifoPi J5 on the Ian Canada path).
-
-```
-                    ┌── Option A: bridge + C1 + LM1084 (discrete)
-230 V → F1 → 18011 ─┤
- (2×9 V parallel)   └── Option B: prefab LT1084 (or S4-HP) PCB
-                                    │
-                                    ▼
-                         F2 → short cable → Pi
-```
-
-Diagrams: [index](diagrams/pi3-linear-psu.html) · [Option A](diagrams/pi3-linear-psu-a.html) · [Option B](diagrams/pi3-linear-psu-b.html).
-
-| Shared | Spec |
-|--------|------|
-| Primary fuse F1 | T160 mA (18011) |
-| Transformer | Amplimo 18011 or Audiophonics R-core 30 VA 2×9 V — **parallel** 9 V windings |
-| Output fuse F2 | T3.15 A on +5 V |
+Power and mechanical build for the Pi enclosure: **[Pi streamer housing](pi-streamer.md)** (linear PSU, dedicated trafo, coax **or** USB host).
 
 ---
 
@@ -224,6 +216,7 @@ Ian Canada **FifoPi J5** wants clean **3.3 V** (≥200 mA, fast start) — see [
 
 | Topic | Link |
 |-------|------|
+| Pi streamer chassis + PSU | [pi-streamer.md](pi-streamer.md) |
 | Ian Canada deep dive | [reference/ian-canada-usb.md](reference/ian-canada-usb.md) |
 | DIP switches | [reference/dip-switches.md](reference/dip-switches.md) |
 | Cronus / Hermes | TPA GitHub docs (links above) |

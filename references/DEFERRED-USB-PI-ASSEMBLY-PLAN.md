@@ -8,6 +8,8 @@
 
 **Authoritative layout (two boxes + transformers + Ian Canada power):** [`USB-IAN-CANADA-AUDIOPHONICS.md` — Two housings](USB-IAN-CANADA-AUDIOPHONICS.md#two-housings-and-transformer-layout-ian-canada-path) · Summary also in [`OPTIONAL-USB-INPUT.md`](OPTIONAL-USB-INPUT.md#two-housings--what-goes-where).
 
+**Alternative (Jan 2026):** **Pi 3B + FifoPi Q3 on GPIO** in the streamer box, **U.FL** to Buffalo — **not** UTS, **not** Amanero. See [`FIFOPI-Q3-PI3B-BUFFALO.md`](FIFOPI-Q3-PI3B-BUFFALO.md).
+
 **Related docs:**
 
 - [`OPTIONAL-USB-INPUT.md`](OPTIONAL-USB-INPUT.md)

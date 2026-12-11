@@ -4,6 +4,8 @@
 
 This page is for builders who want the same **USB → isolation → reclock → Buffalo I²S** chain as **Amanero → Hermes → Cronus**, but need parts that are **orderable from Audiophonics**. Hermes and Cronus (Twisted Pear) are **not** sold there; Amanero modules are.
 
+**Different stack (Pi 3B + FifoPi Q3 on GPIO, U.FL to Buffalo, streamer-side power):** [`FIFOPI-Q3-PI3B-BUFFALO.md`](FIFOPI-Q3-PI3B-BUFFALO.md) — **not** UTS, **not** this Amanero + BridgePi + Q7 two-box USB plan.
+
 For the Twisted Pear stack and shared Buffalo bring-up rules, see [`OPTIONAL-USB-INPUT.md`](OPTIONAL-USB-INPUT.md).
 
 ---

@@ -15,12 +15,14 @@ const MD_FILES = [
   "README.md",
   "BUILD.md",
   "inputs.md",
+  "pi-streamer.md",
   "modules/placid.md",
   "modules/centaur.md",
   "modules/buffalo.md",
   "modules/mercury.md",
   "reference/dip-switches.md",
   "reference/ian-canada-usb.md",
+  "reference/fifopi-q3-pi3b.md",
   "reference/links.md",
 ];
 
@@ -119,6 +121,7 @@ function pageTemplate({ title, bodyHtml, depth }) {
       <a href="${prefix}index.html">Home</a>
       <a href="${prefix}BUILD.html">Build guide</a>
       <a href="${prefix}inputs.html">S/PDIF &amp; USB</a>
+      <a href="${prefix}pi-streamer.html">Pi streamer</a>
       <a href="${prefix}reference/dip-switches.html">DIP switches</a>
       <a href="${prefix}reference/links.html">Links</a>
     </nav>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pi 3B + FifoPi Q3 → Buffalo III SE Pro (GPIO + U.FL)</title>
+  <link rel="stylesheet" href="../assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">Buffalo + Mercury DAC</a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../BUILD.html">Build guide</a>
+      <a href="../inputs.html">S/PDIF &amp; USB</a>
+      <a href="../pi-streamer.html">Pi streamer</a>
+      <a href="../reference/dip-switches.html">DIP switches</a>
+      <a href="../reference/links.html">Links</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Pi 3B + FifoPi Q3 → Buffalo III SE Pro (GPIO + U.FL)</h1>
+<p>← <a href="../index.html">Home</a> · <a href="../inputs.html">S/PDIF &amp; USB</a> · <a href="ian-canada-usb.html">Ian Canada Q7 + USB</a> · <a href="../pi-streamer.html">Pi streamer</a> · <a href="dip-switches.html">DIP switches</a></p>
+<p><strong>Ian Canada manual (v3.2, Sep 2020):</strong> <a href="../IanCanada-FifoPi-Q3-Ultimate-Manual-V3.2.pdf">FifoPi Q3 Ultimate PDF</a> · <a href="../IanCanada-FifoPi-Comparison.pdf">FifoPi comparison PDF</a> · <a href="https://github.com/iancanada/DocumentDownload/tree/master/FifoPi/FifoPiQ3">GitHub source</a></p>
+<p><strong>Also in repo (Markdown):</strong> <a href="../../references/FIFOPI-Q3-PI3B-BUFFALO.html"><code>references/FIFOPI-Q3-PI3B-BUFFALO.md</code></a> — full workshop notes including LT1075 power.</p>
+<hr>
+<h2>UTS vs GPIO</h2>
+<p><strong>UTS</strong> is between <strong>Ian Canada boards</strong>, not Pi → FifoPi. <strong>Pi 3B + Q3</strong> = <strong>40-pin GPIO</strong> (stack or ≤15 cm ribbon). <strong>Q3 → Buffalo</strong> = <strong>U.FL</strong> (<strong>J8–J10</strong>), not UTS.</p>
+<table>
+<thead>
+<tr>
+<th>Q3 vs Q7 (comparison manual)</th>
+<th>Q3</th>
+<th>Q7 III</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PCM / DSD</td>
+<td>768 kHz / DSD1024</td>
+<td>768 kHz / DSD1024</td>
+</tr>
+<tr>
+<td>Isolator</td>
+<td>Built-in</td>
+<td>Built-in</td>
+</tr>
+<tr>
+<td>Pi driver</td>
+<td><strong>None</strong> (transparent)</td>
+<td><strong>None</strong> (transparent)</td>
+</tr>
+<tr>
+<td>MonitorPi control</td>
+<td>Display only</td>
+<td>Full control</td>
+</tr>
+<tr>
+<td>UTS / ReceiverPi</td>
+<td>USB path option</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Quick-start (Ian Canada §E) — Pi 3B only</h2>
+<ol>
+<li>Stack Q3 on Pi (<strong>11 mm</strong> standoffs). <strong>No</strong> DAC HAT on top — Buffalo is <strong>external</strong>.</li>
+<li><strong>J5</strong> ← <strong>3.3 V</strong> clean (≥200 mA; LiFePO4 / ultracap preferred).</li>
+<li><strong>J3</strong> ← <strong>5 V</strong> ≥2 A <strong>or</strong> Pi micro-USB — <strong>one method only</strong> (GPIO back-feed recommended).</li>
+<li>Volumio/moOde: <strong>Generic I2S</strong> or <strong>HiFiBerry DAC+ Pro</strong>; bit-perfect.</li>
+<li><strong>U.FL</strong> → Buffalo <strong>DCK / D1 / D2 / GND</strong>; <strong>SW1-1 OFF</strong> on Buffalo.</li>
+<li>Watch Q3 <strong>D1 LOCK</strong> and Buffalo <strong>LOCK</strong> before high rates / DSD.</li>
+</ol>
+<hr>
+<h2>U.FL → Buffalo pads</h2>
+<table>
+<thead>
+<tr>
+<th>Q3 (manual §F)</th>
+<th>Signal</th>
+<th>Buffalo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>J8</strong></td>
+<td>SCK</td>
+<td><strong>DCK</strong></td>
+</tr>
+<tr>
+<td><strong>J9</strong></td>
+<td>LRCK or D1 (DSD)</td>
+<td><strong>D1</strong></td>
+</tr>
+<tr>
+<td><strong>J10</strong></td>
+<td>SD or D2 (DSD)</td>
+<td><strong>D2</strong></td>
+</tr>
+<tr>
+<td>Coax shields</td>
+<td>GND</td>
+<td><strong>GND</strong></td>
+</tr>
+<tr>
+<td><strong>J6, J11</strong> MCLK</td>
+<td>Master clock</td>
+<td><strong>Open</strong> (async ES9038 + on-board 100 MHz)</td>
+</tr>
+</tbody></table>
+<p>Leads <strong>≤10–15 cm</strong>; shields to Buffalo <strong>G</strong> next to serial pads.</p>
+<hr>
+<h2>GPIO audio (manual §F, connector J1)</h2>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Q3 (from Pi)</th>
+<th>Pi 3B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12</td>
+<td>SCK in</td>
+<td>Pin 12, GPIO 18</td>
+</tr>
+<tr>
+<td>35</td>
+<td>LRCK in</td>
+<td>Pin 35, GPIO 19</td>
+</tr>
+<tr>
+<td>40</td>
+<td>SD in</td>
+<td>Pin 40, GPIO 21</td>
+</tr>
+</tbody></table>
+<p><strong>J2:</strong> non-isolated GPIO (MonitorPi optional). <strong>J7:</strong> isolated HAT GPIO — unused with external Buffalo.</p>
+<hr>
+<h2>Q3 jumper S1 (bottom) — ES9038PRO</h2>
+<table>
+<thead>
+<tr>
+<th>S1</th>
+<th>Default</th>
+<th>Buffalo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1 DoP</strong></td>
+<td>OFF = FifoPi decodes DoP</td>
+<td><strong>ON</strong> to disable FifoPi DoP → use <strong>ES9038 internal DoP</strong> (manual §G)</td>
+</tr>
+<tr>
+<td><strong>2 16→32 bit</strong></td>
+<td>OFF</td>
+<td>Leave <strong>OFF</strong> for 9038 32-bit I²S</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Power (manual §F + streamer Option C)</h2>
+<table>
+<thead>
+<tr>
+<th>Rail</th>
+<th>Spec</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>J5</strong></td>
+<td>3.3 V, ≥200 mA, fast start; ~100 mA typ @ 45/49 MHz XOs</td>
+<td>Clean supply in <strong>streamer</strong> — <strong>not</strong> LT1075</td>
+</tr>
+<tr>
+<td><strong>J3</strong></td>
+<td>5 V, ≥2 A, <strong>correct polarity</strong></td>
+<td>LT1075 buck or linear — <a href="../pi-streamer.html">Pi streamer § Option C</a></td>
+</tr>
+<tr>
+<td>Buffalo <strong>VD</strong></td>
+<td>~5 V</td>
+<td>DAC <strong>Centaur</strong> only</td>
+</tr>
+</tbody></table>
+<p>Ian Canada Q3 v3.2: clean side <strong>LDOs removed</strong> — battery/ultracap can connect <strong>direct</strong> to <strong>J5</strong>.</p>
+<hr>
+<h2>LEDs (manual §H)</h2>
+<table>
+<thead>
+<tr>
+<th>LED</th>
+<th>Lit =</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>D1</strong></td>
+<td>FifoPi <strong>LOCK</strong></td>
+</tr>
+<tr>
+<td><strong>D2</strong></td>
+<td>FIFO <strong>empty</strong> (troubleshoot)</td>
+</tr>
+<tr>
+<td><strong>D5–D7</strong></td>
+<td>Input PCM / DSD / DoP</td>
+</tr>
+<tr>
+<td><strong>D8–D9</strong></td>
+<td>XO2 / XO1 is MCLK</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Clocks (manual §I)</h2>
+<p>Use <strong>XO1</strong> and/or <strong>XO2</strong> (3.3 V DIP or SMT on adapter). Minimum one XO; two XOs must be from <strong>different</strong> 44.1 vs 48 MHz <strong>groups</strong>. Stock XOs are for bring-up; upgrade for serious use. <strong>Warm up</strong> XOs before judging sound.</p>
+<hr>
+<h2>Pi software</h2>
+<p>No FifoPi kernel driver. Disable resampling and software volume. Coordinate <strong>DoP</strong> with <strong>S1-1</strong>.</p>
+<hr>
+<h2>Bring-up</h2>
+<ol>
+<li>Coax Buffalo proven (<strong>SW1-1 ON</strong>).  </li>
+<li>Streamer: <strong>J5</strong> 3.3 V, <strong>J3</strong> 5 V, Q3 stacked, <strong>D1 LOCK</strong> at 44.1/48 kHz.  </li>
+<li>U.FL to Buffalo, <strong>SW1-1 OFF</strong>, confirm <strong>LOCK</strong>.</li>
+</ol>
+<p><strong>Risks:</strong> shared J3/J5 PSU, J3 polarity, slow J5 soft-start, Buffalo <strong>SW1-2/3</strong> I²S mismatch, wrong <strong>S1-1</strong> for DoP.</p>
+
+  </main>
+  <footer class="foot">
+    <p>Buffalo III SE Pro + Mercury — Twisted Pear DIY DAC build guide. Mains voltages are lethal — work safely.</p>
+    <p>Public GitHub Pages site · regenerate with <code>npm run build:pages</code></p>
+  </footer>
+</body>
+</html>

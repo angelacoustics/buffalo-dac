@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Raspberry Pi streamer housing</title>
+  <link rel="stylesheet" href="assets/site.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">Buffalo + Mercury DAC</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="BUILD.html">Build guide</a>
+      <a href="inputs.html">S/PDIF &amp; USB</a>
+      <a href="pi-streamer.html">Pi streamer</a>
+      <a href="reference/dip-switches.html">DIP switches</a>
+      <a href="reference/links.html">Links</a>
+    </nav>
+  </header>
+  <main class="doc">
+<h1>Raspberry Pi streamer housing</h1>
+<p>← <a href="index.html">Home</a> · <a href="inputs.html">S/PDIF &amp; USB</a> · <a href="reference/ian-canada-usb.html">Ian Canada / two boxes</a></p>
+<p>Build a <strong>second chassis</strong> for Volumio/moOde on a Raspberry Pi. It feeds the Buffalo DAC over <strong>coax S/PDIF</strong> (Digipi HAT) or over <strong>USB</strong> to an Amanero / Ian Canada stack in the DAC box.</p>
+<p><strong>Do not</strong> power the Pi from the DAC <strong>Centaur</strong> or from the DAC’s spare <strong>18011</strong> winding — on an Ian Canada build that spare feeds <strong>FifoPi J5 (3.3 V)</strong> in the DAC enclosure.</p>
+<p><strong>Transformer count (full system):</strong> DAC <strong>18011</strong> + <strong>28013</strong>, plus <strong>one extra</strong> 30 VA <strong>2×9 V</strong> transformer <strong>only for the Pi streamer</strong>.</p>
+<hr>
+<h2>Which path to the DAC?</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Pi hardware in streamer box</th>
+<th>To DAC</th>
+<th>Buffalo <strong>SW1-1</strong></th>
+<th>DAC box needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Budget coax</strong></td>
+<td>Pi + <a href="https://www.audiophonics.fr/en/dac-and-interface-modules/audiophonics-digipi-pro-digital-interface-wm8804-for-raspberry-pi-p-12150.html">Digipi+ PRO</a></td>
+<td><strong>75 Ω coax</strong> → <strong>SPDIF</strong> + <strong>GND</strong></td>
+<td><strong>ON</strong> (S/PDIF)</td>
+<td>No USB/I²S front-end</td>
+</tr>
+<tr>
+<td><strong>Pi GPIO + FifoPi Q3</strong></td>
+<td>Pi 3B + <strong>FifoPi Q3</strong> stacked on <strong>40-pin GPIO</strong> (not UTS)</td>
+<td><strong>U.FL</strong> SCK/LRCK/SD + GND → <strong>DCK/D1/D2/GND</strong></td>
+<td><strong>OFF</strong> (serial)</td>
+<td>Buffalo only — <a href="reference/fifopi-q3-pi3b.html">FifoPi Q3 + Pi guide</a></td>
+</tr>
+<tr>
+<td><strong>USB → I²S</strong></td>
+<td>Pi only (USB cable out)</td>
+<td>USB-A → DAC rear <strong>USB-B</strong> → Amanero…</td>
+<td><strong>OFF</strong> (serial)</td>
+<td><a href="reference/ian-canada-usb.html">Ian Canada stack</a> or Hermes/Cronus</td>
+</tr>
+</tbody></table>
+<p>You can still dual-wire the Buffalo and switch with <strong>SW1-1</strong>; run <strong>one</strong> source at a time.</p>
+<hr>
+<h2>Why a dedicated linear PSU?</h2>
+<p>On the <strong>USB host</strong> path, isolation and reclock live in the <strong>DAC</strong> (FifoPi / Hermes / Cronus). The Pi should be a stable, bit-perfect USB host. After wired <strong>Ethernet</strong>, a <strong>short USB cable</strong>, and Volumio <strong>mixer None</strong>, <strong>supply quality</strong> is the main host-side upgrade: fewer undervoltage events and cleaner USB behaviour.</p>
+<table>
+<thead>
+<tr>
+<th>Host-side checklist</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wired Ethernet</td>
+<td>Avoid Wi‑Fi / Bluetooth dropouts</td>
+</tr>
+<tr>
+<td>Short USB cable, no hub</td>
+<td>Clean path to Amanero</td>
+</tr>
+<tr>
+<td>Volumio: mixer <strong>None</strong>, correct USB output</td>
+<td>No extra resampling</td>
+</tr>
+<tr>
+<td><strong>Linear 5 V</strong>, own trafo</td>
+<td>≥ <strong>2.5 A</strong>, ~<strong>5.1 V</strong> under load</td>
+</tr>
+<tr>
+<td>Library on NAS / Ethernet</td>
+<td>Avoid USB HDD on the Pi</td>
+</tr>
+</tbody></table>
+<p><strong>Target:</strong> <strong>5.0–5.2 V</strong> at the Pi under load (<strong>~5.1 V</strong> nominal). <strong>≥2.5 A</strong> continuous (Pi 3 class with Ethernet).</p>
+<hr>
+<h2>Suggested physical layout</h2>
+<p>Small metal or aluminium enclosure, mains at the <strong>rear</strong>, Pi and trafo separated:</p>
+<pre><code>┌────────────────────────────────────────────────────────────┐
+│  STREAMER (rear: IEC fused switch; PE → chassis)           │
+│                                                            │
+│  [ Corner: 18011 or R-core 30 VA — toroid twisted leads ] │
+│                                                            │
+│  [ LM1084 / LT1084 board + heatsink ]   [ Raspberry Pi ]    │
+│         5 V ───────────────────────────── micro-USB / GPIO │
+│                                                            │
+│  Coax path only: Digipi+ PRO on Pi, coax out to rear RCA   │
+│  USB path: USB-A jack → cable to DAC box                   │
+│  Ethernet: rear RJ45                                     │
+└────────────────────────────────────────────────────────────┘
+</code></pre>
+<p>Keep the transformer <strong>away</strong> from the Pi and HAT. Twist AC leads. <strong>Earth</strong> the chassis at the IEC.</p>
+<hr>
+<h2>Mains and safety (EU 230 V)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Spec</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inlet</td>
+<td><strong>IEC</strong> with <strong>switch</strong> and <strong>fuse</strong></td>
+</tr>
+<tr>
+<td><strong>F1</strong> (primary)</td>
+<td><strong>T160 mA</strong> slow-blow (per Amplimo <strong>18011</strong> datasheet — use same class for equivalent 30 VA 2×9 V)</td>
+</tr>
+<tr>
+<td><strong>PE</strong></td>
+<td>Bond IEC earth to <strong>chassis</strong></td>
+</tr>
+<tr>
+<td>Insulation</td>
+<td>≥10 mm clearance from mains to low-voltage parts (or double insulation)</td>
+</tr>
+<tr>
+<td>First power</td>
+<td><strong>No Pi</strong> on 5 V until you measure <strong>~5.1 V</strong> at the output with no load, then light load</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Transformer — parallel the two 9 V windings</h2>
+<p>Use a <strong>dedicated</strong> transformer, not the DAC kit’s <strong>18011</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Amplimo 18011</strong> (30 VA, 2×9 V)</td>
+<td>Same family as Centaur — <strong>buy a second unit</strong> for the streamer</td>
+</tr>
+<tr>
+<td><strong>Audiophonics R-core <a href="https://www.audiophonics.fr/en/r-core-transformers/r-core-transformer-30va-2x9v-p-8541.html">30 VA 2×9 V</a></strong></td>
+<td>Often quieter mechanically; same electrical plan</td>
+</tr>
+</tbody></table>
+<p><strong>Wiring:</strong> Connect the <strong>two 9 V secondaries in parallel</strong> (phase correct — if fuse blows or hum is loud, swap one winding’s pair). You get roughly <strong>9 V AC, ~3.3 A</strong> class capability into the rectifier.</p>
+<p><strong>Primary (230 V EU):</strong> Both white leads to <strong>L</strong> and <strong>N</strong> through <strong>F1</strong> and the IEC switch (same as the DAC Amplimo guide).</p>
+<p>Do <strong>not</strong> parallel this transformer with the DAC toroids or share one IEC between two boxes unless you know the safety rules for your installation — <strong>one IEC per chassis</strong> is the simple approach.</p>
+<hr>
+<h2>5 V supply — pick Option A, B, or C</h2>
+<p>Both linear options share the same <strong>AC front end</strong> (IEC → F1 → paralleled 9 V → regulator input). Interactive diagrams:</p>
+<ul>
+<li><a href="diagrams/pi3-linear-psu.html">PSU overview</a></li>
+<li><a href="diagrams/pi3-linear-psu-a.html">Option A — discrete</a> (<a href="diagrams/pi3-linear-psu-a.svg">SVG</a>)</li>
+<li><a href="diagrams/pi3-linear-psu-b.html">Option B — prefab board</a> (<a href="diagrams/pi3-linear-psu-b.svg">SVG</a>)</li>
+</ul>
+<p><strong>Option C (FifoPi Q3 + Pi on GPIO):</strong> <strong>LT1075</strong> (or similar) <strong>buck</strong> to <strong>~5 V</strong> → FifoPi <strong>J3</strong> (Pi + Q3 dirty side). Add an <strong>LC</strong> output filter; fuse <strong>T3.15 A</strong>. Keep <strong>J5</strong> on a <strong>separate linear / battery 3.3 V</strong> — never from the switcher. See <a href="reference/fifopi-q3-pi3b.html">FifoPi Q3 + Pi guide</a>.</p>
+<pre><code>                    ┌── Option A: bridge + C1 + LM1084 (discrete)
+230 V → F1 → 18011 ─┼── Option B: prefab LT1084 or S4-HP PCB
+ (2×9 V parallel)   └── Option C: bridge + C1 + LT1075 buck → Q3 J3 (+ Pi)
+                                    │
+                                    ▼
+                         F2 → short thick cable → Pi (A/B) or J3 (C)
+</code></pre>
+<h3>Shared (A and B)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Spec</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>F2</strong></td>
+<td><strong>T3.15 A</strong> slow-blow in <strong>+5 V</strong> to Pi</td>
+</tr>
+<tr>
+<td>Cable</td>
+<td>Short, thick; <strong>micro-USB</strong> or fused <strong>5 V/GND</strong> to GPIO (avoid cheap thin phone cables)</td>
+</tr>
+<tr>
+<td>Output adjust</td>
+<td>Trim to <strong>~5.10–5.15 V</strong> at idle; confirm still <strong>≥4.9 V</strong> when Pi boots with Ethernet</td>
+</tr>
+</tbody></table>
+<h3>Option A — discrete regulator (more soldering)</h3>
+<p>Wire per <a href="diagrams/pi3-linear-psu-a.html">Option A diagram</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Spec</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bridge</td>
+<td><strong>KBPC5010</strong> or 4× Schottky diodes ≥5 A</td>
+</tr>
+<tr>
+<td><strong>C1</strong></td>
+<td><strong>10 000 µF / 25 V</strong> electrolytic + <strong>100 nF</strong> film</td>
+</tr>
+<tr>
+<td>Regulator</td>
+<td><strong>LM1084-ADJ</strong> or <strong>LT1084-ADJ</strong> on a <strong>large heatsink</strong> (~8–12 W dissipation at full load)</td>
+</tr>
+<tr>
+<td>Trim</td>
+<td>e.g. <strong>R1 = 240 Ω</strong>, <strong>R2 = 750 Ω</strong> → ~5.15 V (measure and adjust)</td>
+</tr>
+<tr>
+<td><strong>Cout</strong></td>
+<td><strong>100–470 µF</strong> + <strong>100 nF</strong> at regulator output</td>
+</tr>
+</tbody></table>
+<p><strong>Build order:</strong> AC wiring and fuse → bridge and <strong>C1</strong> → regulator on heatsink → output <strong>F2</strong> → bench-test <strong>5 V</strong> → then Pi.</p>
+<h3>Option B — prefab PCB (same transformer, less work)</h3>
+<p>9 V AC (paralleled) → board <strong>AC IN</strong> → adjust onboard pot to <strong>~5.1 V</strong> → <strong>F2</strong> → Pi. See <a href="diagrams/pi3-linear-psu-b.html">Option B diagram</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Audiophonics board</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://www.audiophonics.fr/en/diy-kits-and-boards/linear-power-supply-module-dc-with-heat-slug-lt1084-12v-195v-25a-p-11645.html"><strong>LT1084 linear module</strong></a> (~1.2–19.5 V, <strong>2.5 A</strong>)</td>
+<td>Default <strong>Option B</strong>; enough for Pi 3 + Ethernet</td>
+</tr>
+<tr>
+<td><a href="https://www.audiophonics.fr/en/diy-kits-and-boards/audiophonics-psu-s4-hp-linear-power-supply-module-dc-micrel29752-p-10435.html"><strong>PSU S4-HP</strong></a> (up to ~7.5 A, set ~5.1 V)</td>
+<td>Higher headroom; jumper for 5–12.5 V range</td>
+</tr>
+</tbody></table>
+<p><strong>PSU S3-LP</strong> is discontinued — do not buy; use <strong>LT1084</strong> or <strong>S4-HP</strong>.</p>
+<hr>
+<h2>Products to avoid for this streamer box</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Why skip</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DAC <strong>Centaur</strong> or DAC spare <strong>18011</strong></td>
+<td>Reserved for Buffalo / FifoPi in DAC chassis</td>
+</tr>
+<tr>
+<td>Digipi / TransportPi on <strong>USB → Amanero</strong> path</td>
+<td>Those output S/PDIF/AES, not USB audio to Amanero</td>
+</tr>
+<tr>
+<td>3× LT3045 “all-in-one” (~1.5 A)</td>
+<td>Often too weak for Pi 3 + networking</td>
+</tr>
+<tr>
+<td>PI-SPC REG alone</td>
+<td>Expects 7–12 V already — not a complete mains→5 V PSU</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>Software and HAT (coax path)</h2>
+<p>With <strong>Digipi+ PRO</strong> (WM8804):</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Volumio</strong></td>
+<td>I²S driver <strong>HiFiBerry Digi+ Pro</strong> (Audiophonics)</td>
+</tr>
+<tr>
+<td><strong>moOde</strong></td>
+<td>Same device name; reboot after choosing I²S output</td>
+</tr>
+<tr>
+<td><strong>Buffalo</strong></td>
+<td>Coax centre → <strong>SPDIF</strong>, shield → <strong>GND</strong>; <strong>SW1-1 ON</strong></td>
+</tr>
+<tr>
+<td><strong>Cable</strong></td>
+<td><strong>75 Ω</strong> coax to DAC (short run; star-ground shield same as <a href="BUILD.html">Build §9</a>)</td>
+</tr>
+</tbody></table>
+<p>Optional premium HAT: <a href="https://www.audiophonics.fr/en/dac-and-interface-modules/audiophonics-digipi-aes-toslink-tcxo-digital-interface-aes-ebu-for-raspberry-pi-p-13316.html">Digipi+ AES / TCXO</a> — still coax/AES to <strong>SPDIF</strong> if you use the coax output.</p>
+<p><strong>Hardware:</strong> Audiophonics lists Pi 2/3 and <strong>Pi 4 rev 1.4</strong> — <strong>not Pi 4 rev 1.5</strong>; check board silkscreen.</p>
+<p>PCM on Digipi+ PRO is typically up to <strong>192 kHz / 24-bit</strong>; the Buffalo reclocks S/PDIF with its on-board clock — fine for everyday streaming, not the same as USB+Ian Canada in the DAC.</p>
+<hr>
+<h2>Software (USB host path)</h2>
+<p>No Digipi in this box. Install Volumio/moOde; use <strong>Ethernet</strong>; route USB audio to the generic USB output when the DAC box’s Amanero is connected.</p>
+<p>Short <strong>USB-A</strong> cable from the streamer rear to the DAC <strong>USB-B</strong>. Amanero <strong>5 V</strong> comes from <strong>USB VBUS</strong>, not from this linear PSU’s spare current budget — the Pi PSU only feeds the Pi.</p>
+<p>Details: <a href="reference/ian-canada-usb.html">Ian Canada two housings</a> · <a href="inputs.html">S/PDIF &amp; USB</a>.</p>
+<hr>
+<h2>Bring-up checklist</h2>
+<ol>
+<li><strong>Mains:</strong> Verify <strong>no AC</strong> on 5 V terminals; fuse sizes correct.  </li>
+<li><strong>PSU only:</strong> 5 V unloaded → then with Pi off, brief load test.  </li>
+<li><strong>Pi boots</strong> on Ethernet; undervoltage lightning bolt <strong>absent</strong> at idle.  </li>
+<li><strong>Coax:</strong> Confirm music before tightening chassis; then coax to DAC <strong>SPDIF</strong>.  </li>
+<li><strong>USB:</strong> DAC coax path proven first; then USB + serial DIP (<a href="inputs.html">inputs</a>).</li>
+</ol>
+<hr>
+<h2>See also</h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="inputs.html">inputs.md</a></td>
+<td>Coax vs USB overview</td>
+</tr>
+<tr>
+<td><a href="reference/ian-canada-usb.html">reference/ian-canada-usb.md</a></td>
+<td>DAC-side USB stack + trafo map</td>
+</tr>
+<tr>
+<td><a href="BUILD.html">BUILD.md</a></td>
+<td>Buffalo staged power-up</td>
+</tr>
+<tr>
+<td><a href="reference/links.html">reference/links.md</a></td>
+<td>Shop links + datasheets</td>
+</tr>
+</tbody></table>
+
+  </main>
+  <footer class="foot">
+    <p>Buffalo III SE Pro + Mercury — Twisted Pear DIY DAC build guide. Mains voltages are lethal — work safely.</p>
+    <p>Public GitHub Pages site · regenerate with <code>npm run build:pages</code></p>
+  </footer>
+</body>
+</html>

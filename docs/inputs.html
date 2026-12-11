@@ -15,6 +15,7 @@
       <a href="index.html">Home</a>
       <a href="BUILD.html">Build guide</a>
       <a href="inputs.html">S/PDIF &amp; USB</a>
+      <a href="pi-streamer.html">Pi streamer</a>
       <a href="reference/dip-switches.html">DIP switches</a>
       <a href="reference/links.html">Links</a>
     </nav>
@@ -111,7 +112,11 @@
 </tr>
 <tr>
 <td><strong>Pi power</strong></td>
-<td>Own linear PSU — <a href="#improving-pi-power--options-a-and-b">Options A/B</a> — <strong>not</strong> Centaur</td>
+<td>Own linear PSU in a <strong>second chassis</strong> — <a href="pi-streamer.html">Pi streamer guide</a> — <strong>not</strong> Centaur</td>
+</tr>
+<tr>
+<td><strong>Wiring</strong></td>
+<td>Coax centre → <strong>SPDIF</strong>, shield → <strong>GND</strong>; <strong>75 Ω</strong> cable</td>
 </tr>
 </tbody></table>
 <p>This path does <strong>not</strong> need Amanero or Ian Canada boards inside the DAC.</p>
@@ -172,6 +177,10 @@
 </div>
 <p>With Cronus, plan for Amanero <strong>slave</strong> firmware. Start with simple USB + Buffalo on-board 100 MHz clock first.</p>
 <p><strong>Docs:</strong> <a href="https://twistedpearaudio.github.io/blog/docs_hermes_bbb/overview.html">Hermes</a> · <a href="https://twistedpearaudio.github.io/blog/docs_cronus/overview.html">Cronus</a></p>
+<hr>
+<h2>Pi 3B + FifoPi Q3 → Buffalo (GPIO, not UTS)</h2>
+<p>Neither <strong>FifoPi Q3</strong> nor <strong>Pi 3B</strong> has <strong>UTS</strong>. Stack Q3 on the <strong>40-pin GPIO</strong>, reclocks on the Pi, run <strong>U.FL</strong> between the <strong>streamer chassis</strong> and Buffalo <strong>DCK / D1 / D2 / GND</strong>. <strong>J5</strong> (3.3 V clean) and <strong>J3</strong> (5 V dirty — e.g. <strong>LT1075</strong> buck from a <strong>9 V</strong> trafo) live in the <strong>streamer</strong> box; the DAC <strong>18011</strong> spare is <strong>not</strong> used for FifoPi in this layout.</p>
+<p><strong>Full guide:</strong> <a href="reference/fifopi-q3-pi3b.html">FifoPi Q3 + Pi 3B</a> · <a href="pi-streamer.html">Pi streamer PSU Option C</a>.</p>
 <hr>
 <h2>Audiophonics / Ian Canada alternative</h2>
 <p>Audiophonics stocks <strong>Amanero</strong> but <strong>not</strong> Hermes/Cronus. Equivalent DIY path:</p>
@@ -239,6 +248,7 @@
 </tr>
 </tbody></table>
 <p><strong>18011 in the DAC:</strong> Black/Red → Centaur; Orange/Yellow → 3.3 V reg → <strong>FifoPi J5</strong>. Amanero from <strong>USB VBUS</strong>. Never load Centaur for the USB stack.</p>
+<p><strong>Build the streamer box:</strong> full PSU, trafo, and layout — <strong><a href="pi-streamer.html">Pi streamer housing</a></strong>.</p>
 <p>Detail: <a href="reference/ian-canada-usb.html#two-housings-and-transformer-layout-ian-canada-path">Ian Canada — two housings</a>.</p>
 <hr>
 <h2>Raspberry Pi as USB host (not Digipi)</h2>
@@ -252,36 +262,7 @@
    [ Buffalo DCK / D1 / D2 / GND ]
 </code></pre>
 <p>Use wired Ethernet, bit-perfect USB output (mixer <strong>None</strong>), short USB cable. Digipi HATs are for the <strong>coax</strong> path above, not this path.</p>
-<h3>Improving Pi power — Options A and B</h3>
-<p>Target <strong>5 V / ≥2.5 A</strong> (~5.1 V under load). Do <strong>not</strong> power the Pi from Centaur or the DAC 18011 spare (reserved for FifoPi J5 on the Ian Canada path).</p>
-<pre><code>                    ┌── Option A: bridge + C1 + LM1084 (discrete)
-230 V → F1 → 18011 ─┤
- (2×9 V parallel)   └── Option B: prefab LT1084 (or S4-HP) PCB
-                                    │
-                                    ▼
-                         F2 → short cable → Pi
-</code></pre>
-<p>Diagrams: <a href="diagrams/pi3-linear-psu.html">index</a> · <a href="diagrams/pi3-linear-psu-a.html">Option A</a> · <a href="diagrams/pi3-linear-psu-b.html">Option B</a>.</p>
-<table>
-<thead>
-<tr>
-<th>Shared</th>
-<th>Spec</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Primary fuse F1</td>
-<td>T160 mA (18011)</td>
-</tr>
-<tr>
-<td>Transformer</td>
-<td>Amplimo 18011 or Audiophonics R-core 30 VA 2×9 V — <strong>parallel</strong> 9 V windings</td>
-</tr>
-<tr>
-<td>Output fuse F2</td>
-<td>T3.15 A on +5 V</td>
-</tr>
-</tbody></table>
+<p>Power and mechanical build for the Pi enclosure: <strong><a href="pi-streamer.html">Pi streamer housing</a></strong> (linear PSU, dedicated trafo, coax <strong>or</strong> USB host).</p>
 <hr>
 <h2>Buffalo wiring (serial)</h2>
 <table>
@@ -335,6 +316,10 @@
 </tr>
 </thead>
 <tbody><tr>
+<td>Pi streamer chassis + PSU</td>
+<td><a href="pi-streamer.html">pi-streamer.md</a></td>
+</tr>
+<tr>
 <td>Ian Canada deep dive</td>
 <td><a href="reference/ian-canada-usb.html">reference/ian-canada-usb.md</a></td>
 </tr>

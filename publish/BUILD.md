@@ -209,7 +209,7 @@ Connect star **GND** first; trim supplies before loading.
 
 **75 Ω** coax; keep chassis run short. **SW1-1 ON**.
 
-Cheap streamer: Pi + Digipi+ PRO → same pads — [inputs.md](inputs.md#cheap-alternative-pi--digipi-pro--coax-spdif).
+Cheap streamer: Pi + Digipi+ PRO → same pads — [inputs](inputs.md) · build the Pi box — [Pi streamer housing](pi-streamer.md).
 
 ### Outputs
 
