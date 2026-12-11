@@ -74,6 +74,8 @@ function rewriteMdLinks(html) {
   return html.replace(
     /href="([^"]+)\.md(#[^"]*)?"/gi,
     (_, base, hash = "") => {
+      // Absolute URLs (GitHub source files) stay as written.
+      if (/^https?:\/\//i.test(base)) return `href="${base}.md${hash}"`;
       // Keep ../ and ./ prefixes so nested pages (modules/, reference/) resolve.
       const cleaned = base.replace(/^\.\//, "");
       let target;

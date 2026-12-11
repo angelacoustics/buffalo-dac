@@ -4,7 +4,7 @@
 
 **Ian Canada manual (v3.2, Sep 2020):** [FifoPi Q3 Ultimate PDF](../IanCanada-FifoPi-Q3-Ultimate-Manual-V3.2.pdf) · [FifoPi comparison PDF](../IanCanada-FifoPi-Comparison.pdf) · [GitHub source](https://github.com/iancanada/DocumentDownload/tree/master/FifoPi/FifoPiQ3)
 
-**Also in repo (Markdown):** [`references/FIFOPI-Q3-PI3B-BUFFALO.md`](../../references/FIFOPI-Q3-PI3B-BUFFALO.md) — full workshop notes including LT1075 power.
+**Also in repo (Markdown):** [references/FIFOPI-Q3-PI3B-BUFFALO.md](https://github.com/angelacoustics/buffalo-dac/blob/main/references/FIFOPI-Q3-PI3B-BUFFALO.md) — full workshop notes including LT1075 power.
 
 ---
 
