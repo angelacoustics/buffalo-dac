@@ -116,6 +116,21 @@ Leads **≤10–15 cm**; shields to Buffalo **G** next to serial pads.
 
 ## Power (manual §F + streamer Option C)
 
+Dirty 5 V only. **J5** is not on this chain.
+
+```mermaid
+flowchart LR
+  TX[9V AC 4.4A] --> BR[Schottky bridge]
+  BR --> C1[10 to 22 mF about 12V]
+  C1 --> REG[LT1075 5V buck]
+  REG --> LC[10 to 22 uH plus 470 to 1000 uF]
+  LC --> F2[F2 T3.15A]
+  F2 --> J3[Q3 J3]
+  J3 --> Pi[Pi 3B GPIO]
+```
+
+Wiring drawing: [Option C — LT1075 to J3](../diagrams/pi3-lt1075.html) ([SVG](../diagrams/pi3-lt1075.svg)).
+
 | Rail | Spec | Source |
 |------|------|--------|
 | **J5** | 3.3 V, ≥200 mA, fast start; ~100 mA typ @ 45/49 MHz XOs | Clean supply in **streamer** — **not** LT1075 |

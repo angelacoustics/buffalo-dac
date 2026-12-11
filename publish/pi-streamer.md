@@ -98,7 +98,7 @@ Both linear options share the same **AC front end** (IEC → F1 → paralleled 9
 - [Option A — discrete](diagrams/pi3-linear-psu-a.html) ([SVG](diagrams/pi3-linear-psu-a.svg))
 - [Option B — prefab board](diagrams/pi3-linear-psu-b.html) ([SVG](diagrams/pi3-linear-psu-b.svg))
 
-**Option C (FifoPi Q3 + Pi on GPIO):** **LT1075** (or similar) **buck** to **~5 V** → FifoPi **J3** (Pi + Q3 dirty side). Add an **LC** output filter; fuse **T3.15 A**. Keep **J5** on a **separate linear / battery 3.3 V** — never from the switcher. See [FifoPi Q3 + Pi guide](reference/fifopi-q3-pi3b.md).
+**Option C (FifoPi Q3 + Pi on GPIO):** **LT1075** (or similar) **buck** to **~5 V** → FifoPi **J3** (Pi + Q3 dirty side). Add an **LC** output filter; fuse **T3.15 A**. Keep **J5** on a **separate linear / battery 3.3 V** — never from the switcher. Diagram: [Option C — LT1075 to J3](diagrams/pi3-lt1075.html) ([SVG](diagrams/pi3-lt1075.svg)). See [FifoPi Q3 + Pi guide](reference/fifopi-q3-pi3b.md).
 
 ```
                     ┌── Option A: bridge + C1 + LM1084 (discrete)

@@ -185,6 +185,19 @@ Galvanic isolation on the Q3 splits **dirty** (Pi + FPGA input side) from **clea
 
 ### Dirty side — 9 V trafo + LT1075 → **J3** (and Pi)
 
+Diagram: [`../diagrams/pi3-lt1075.html`](../diagrams/pi3-lt1075.html) · [SVG](../diagrams/pi3-lt1075.svg)
+
+```mermaid
+flowchart LR
+  TX[9V AC 4.4A] --> BR[Schottky bridge]
+  BR --> C1[10 to 22 mF about 12V]
+  C1 --> REG[LT1075 5V buck]
+  REG --> LC[10 to 22 uH plus 470 to 1000 uF]
+  LC --> F2[F2 T3.15A]
+  F2 --> J3[Q3 J3]
+  J3 --> Pi[Pi 3B GPIO]
+```
+
 Your **9 V AC / 4.4 A** (~40 VA) transformer is appropriate for **domain A** only:
 
 | Stage | Guidance |

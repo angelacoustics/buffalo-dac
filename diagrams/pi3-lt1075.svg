@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" font-family="Segoe UI, Arial, sans-serif">
+  <title>FifoPi Q3 dirty 5 V - LT1075 buck to J3</title>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { fill: #f7f7f7; stroke: #555; stroke-width: 1.5; }
+      .xfmr { fill: #fdf6e3; stroke: #8a6d3b; stroke-width: 1.5; }
+      .reg { fill: #eef4ff; stroke: #2c5aa0; stroke-width: 1.5; }
+      .pi { fill: #eef7ee; stroke: #2e7d32; stroke-width: 1.5; }
+      .fuse { fill: #fff3cd; stroke: #c9a227; stroke-width: 1.5; }
+      .clean { fill: #f4f0fa; stroke: #6c3483; stroke-width: 1.5; }
+      .t { font-size: 13px; fill: #222; }
+      .tb { font-size: 18px; font-weight: 700; fill: #222; }
+      .ts { font-size: 12px; fill: #444; }
+      .tn { font-size: 11px; fill: #666; }
+      .w { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+      .ac { stroke: #c0392b; }
+      .dc { stroke: #27ae60; }
+      .gnd { stroke: #555; stroke-dasharray: 5 3; }
+      .note { fill: #f8f9fa; stroke: #adb5bd; stroke-width: 1; }
+    </style>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="860"/>
+
+  <text class="tb" x="40" y="36">Option C - LT1075 5 V dirty rail to FifoPi Q3 J3</text>
+  <text class="ts" x="40" y="58">9 V AC - Schottky bridge - reservoir - LT1075 buck - LC post-filter - F2 - J3. J5 is not on this rail.</text>
+
+  <rect class="xfmr" x="40" y="90" width="190" height="120" rx="6"/>
+  <text class="t" x="55" y="114" font-weight="700">9 V AC trafo</text>
+  <text class="ts" x="55" y="136">4.4 A, about 40 VA</text>
+  <text class="tn" x="55" y="158">Dirty domain only</text>
+  <text class="tn" x="55" y="178">IEC and primary fuse</text>
+  <text class="tn" x="55" y="196">in the streamer box</text>
+
+  <rect class="box" x="290" y="90" width="160" height="120" rx="6"/>
+  <text class="t" x="305" y="114" font-weight="700">Bridge</text>
+  <text class="ts" x="305" y="136">Schottky, SB560 class</text>
+  <text class="tn" x="305" y="158">Full-wave</text>
+  <text class="tn" x="305" y="178">AC in, + and -</text>
+
+  <rect class="box" x="510" y="90" width="180" height="120" rx="6"/>
+  <text class="t" x="525" y="114" font-weight="700">Reservoir</text>
+  <text class="ts" x="525" y="136">10 000-22 000 uF</text>
+  <text class="tn" x="525" y="158">About 12 V DC</text>
+  <text class="tn" x="525" y="178">after the bridge</text>
+
+  <rect class="reg" x="750" y="80" width="400" height="140" rx="6"/>
+  <text class="t" x="765" y="104" font-weight="700">LT1075 - 5 V buck</text>
+  <text class="ts" x="765" y="126">Switching regulator, not a linear drop</text>
+  <text class="tn" x="765" y="148">About 1.5-2.5 A with Pi 3B + Q3 input</text>
+  <text class="tn" x="765" y="168">Main inductor, catch diode, feedback:</text>
+  <text class="tn" x="765" y="186">use the LT1075 datasheet. Measure 5 V</text>
+  <text class="tn" x="765" y="204">before connecting J3.</text>
+
+  <rect class="box" x="40" y="280" width="200" height="110" rx="6"/>
+  <text class="t" x="55" y="304" font-weight="700">L post-filter</text>
+  <text class="ts" x="55" y="326">10-22 uH</text>
+  <text class="tn" x="55" y="348">After the buck,</text>
+  <text class="tn" x="55" y="366">not the switch inductor</text>
+
+  <rect class="box" x="300" y="280" width="200" height="110" rx="6"/>
+  <text class="t" x="315" y="304" font-weight="700">C out</text>
+  <text class="ts" x="315" y="326">470-1000 uF low-ESR</text>
+  <text class="tn" x="315" y="348">With the inductor,</text>
+  <text class="tn" x="315" y="366">cuts switching ripple</text>
+
+  <rect class="fuse" x="560" y="300" width="150" height="70" rx="4"/>
+  <text class="t" x="575" y="328" font-weight="700">F2 T3.15 A</text>
+  <text class="tn" x="575" y="350">slow-blow on +5 V</text>
+
+  <rect class="pi" x="770" y="270" width="380" height="130" rx="6"/>
+  <text class="t" x="785" y="294" font-weight="700">FifoPi Q3 J3, then Pi 3B</text>
+  <text class="ts" x="785" y="316">5 V, correct polarity</text>
+  <text class="ts" x="785" y="336">GPIO back-feed (recommended)</text>
+  <text class="tn" x="785" y="358">Or micro-USB from this same 5 V</text>
+  <text class="tn" x="785" y="378">Pick one. Never both at once.</text>
+
+  <path class="w ac" d="M230 150 H290" marker-end="url(#arr)"/>
+  <text class="tn" x="236" y="142" fill="#c0392b">9 V AC</text>
+  <path class="w dc" d="M450 140 H510" marker-end="url(#arr)"/>
+  <text class="tn" x="456" y="132" fill="#27ae60">+</text>
+  <path class="w dc" d="M690 140 H750" marker-end="url(#arr)"/>
+  <text class="tn" x="696" y="132" fill="#27ae60">~12 V</text>
+
+  <path class="w dc" d="M950 220 V250 H140 V280" marker-end="url(#arr)"/>
+  <text class="tn" x="160" y="246" fill="#27ae60">5 V</text>
+  <path class="w dc" d="M240 335 H300" marker-end="url(#arr)"/>
+  <path class="w dc" d="M500 335 H560" marker-end="url(#arr)"/>
+  <path class="w dc" d="M710 335 H770" marker-end="url(#arr)"/>
+
+  <path class="w gnd" d="M370 210 H370 250 V250"/>
+  <text class="tn" x="300" y="230">bridge - returns with reservoir -</text>
+
+  <rect class="clean" x="40" y="460" width="520" height="160" rx="6"/>
+  <text class="t" x="55" y="486" font-weight="700">Not this supply - Q3 J5</text>
+  <text class="ts" x="55" y="510">3.3 V clean, at least 200 mA, fast start</text>
+  <text class="ts" x="55" y="530">Separate linear regulator or battery</text>
+  <text class="ts" x="55" y="550">Do not feed J5 from the LT1075</text>
+  <text class="ts" x="55" y="570">Do not share ground with J3 / the Pi</text>
+  <text class="tn" x="55" y="596">A shared ground bypasses Q3 isolation</text>
+
+  <rect class="note" x="590" y="460" width="560" height="360" rx="6"/>
+  <text class="t" x="605" y="486" font-weight="700">Build notes</text>
+  <text class="ts" x="605" y="512">1. This rail is the dirty side only: Pi + Q3 input.</text>
+  <text class="ts" x="605" y="534">2. Check J3 polarity in the Q3 manual before power.</text>
+  <text class="ts" x="605" y="556">3. Bench 5 V at J3 with the Pi disconnected.</text>
+  <text class="ts" x="605" y="578">4. Then boot the Pi. Then measure J5 at 3.3 V</text>
+  <text class="tn" x="622" y="598">before stacking the Q3.</text>
+  <text class="ts" x="605" y="622">5. LT1075 is rated 2 A. Pi 3B boots can sit</text>
+  <text class="tn" x="622" y="642">near that limit. A linear 5 V (Option A or B)</text>
+  <text class="tn" x="622" y="660">is the alternative if the buck current-limits.</text>
+  <text class="ts" x="605" y="684">6. Keep the switcher away from the GPIO ribbon</text>
+  <text class="tn" x="622" y="704">and the toroid.</text>
+  <text class="ts" x="605" y="728">7. Buffalo VD still comes from the DAC Centaur.</text>
+  <text class="tn" x="605" y="760">The 10-22 uH part is a ripple filter after the</text>
+  <text class="tn" x="605" y="778">regulator. The buck still needs its own inductor</text>
+  <text class="tn" x="605" y="796">and catch diode from the LT1075 datasheet.</text>
+
+  <rect class="note" x="40" y="650" width="520" height="170" rx="6"/>
+  <text class="t" x="55" y="676" font-weight="700">Order along the 5 V wire</text>
+  <text class="ts" x="55" y="702">9 V AC</text>
+  <text class="ts" x="55" y="722">Schottky bridge</text>
+  <text class="ts" x="55" y="742">10 000-22 000 uF</text>
+  <text class="ts" x="55" y="762">LT1075 buck to 5 V</text>
+  <text class="ts" x="55" y="782">10-22 uH + 470-1000 uF</text>
+  <text class="ts" x="55" y="802">F2 T3.15 A, then Q3 J3</text>
+</svg>

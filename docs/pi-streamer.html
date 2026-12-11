@@ -170,7 +170,7 @@
 <li><a href="diagrams/pi3-linear-psu-a.html">Option A — discrete</a> (<a href="diagrams/pi3-linear-psu-a.svg">SVG</a>)</li>
 <li><a href="diagrams/pi3-linear-psu-b.html">Option B — prefab board</a> (<a href="diagrams/pi3-linear-psu-b.svg">SVG</a>)</li>
 </ul>
-<p><strong>Option C (FifoPi Q3 + Pi on GPIO):</strong> <strong>LT1075</strong> (or similar) <strong>buck</strong> to <strong>~5 V</strong> → FifoPi <strong>J3</strong> (Pi + Q3 dirty side). Add an <strong>LC</strong> output filter; fuse <strong>T3.15 A</strong>. Keep <strong>J5</strong> on a <strong>separate linear / battery 3.3 V</strong> — never from the switcher. See <a href="reference/fifopi-q3-pi3b.html">FifoPi Q3 + Pi guide</a>.</p>
+<p><strong>Option C (FifoPi Q3 + Pi on GPIO):</strong> <strong>LT1075</strong> (or similar) <strong>buck</strong> to <strong>~5 V</strong> → FifoPi <strong>J3</strong> (Pi + Q3 dirty side). Add an <strong>LC</strong> output filter; fuse <strong>T3.15 A</strong>. Keep <strong>J5</strong> on a <strong>separate linear / battery 3.3 V</strong> — never from the switcher. Diagram: <a href="diagrams/pi3-lt1075.html">Option C — LT1075 to J3</a> (<a href="diagrams/pi3-lt1075.svg">SVG</a>). See <a href="reference/fifopi-q3-pi3b.html">FifoPi Q3 + Pi guide</a>.</p>
 <pre><code>                    ┌── Option A: bridge + C1 + LM1084 (discrete)
 230 V → F1 → 18011 ─┼── Option B: prefab LT1084 or S4-HP PCB
  (2×9 V parallel)   └── Option C: bridge + C1 + LT1075 buck → Q3 J3 (+ Pi)

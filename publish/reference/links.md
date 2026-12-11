@@ -68,7 +68,7 @@
 | [Build guide](../BUILD.md) | Workshop sequence |
 | [S/PDIF & USB](../inputs.md) | Inputs |
 | [Pi streamer housing](../pi-streamer.md) | Second box, trafo, linear PSU A/B |
-| [Pi PSU diagrams](../diagrams/pi3-linear-psu.html) | Option A/B wiring (interactive) |
+| [Pi PSU diagrams](../diagrams/pi3-linear-psu.html) | Option A/B linear, Option C LT1075 |
 | [Ian Canada USB](ian-canada-usb.md) | Audiophonics stack |
 | [FifoPi Q3 + Pi 3B](fifopi-q3-pi3b.md) | GPIO + U.FL to Buffalo |
 | [DIP switches](dip-switches.md) | SW1 / SW2 |
