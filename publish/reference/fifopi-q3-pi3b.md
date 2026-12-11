@@ -6,6 +6,54 @@
 
 ---
 
+## Build
+
+Q3 stays in the **streamer** box, stacked on the Pi. The DAC box is Buffalo and Mercury only. **J5** is a separate clean 3.3 V rail — not the LT1075 that feeds **J3**.
+
+```mermaid
+flowchart TB
+  Pi[Pi 3B I2S]
+  Q3[FifoPi Q3 on GPIO]
+  BUF[Buffalo DCK D1 D2 GND]
+  Pi -->|40-pin GPIO| Q3
+  Q3 -->|U.FL J8 J9 J10| BUF
+```
+
+```mermaid
+flowchart TB
+  subgraph streamerBox [Streamer housing]
+    TX[9V trafo] --> BUCK[LT1075 5V dirty] --> J3[Q3 J3]
+    CLN[3.3V clean] --> J5[Q3 J5]
+    J3 --> STACK[Pi 3B plus Q3 on GPIO]
+    J5 --> STACK
+  end
+  subgraph dacBox [DAC housing]
+    T180[Amplimo 18011] --> Cen[Centaur] --> B[Buffalo]
+    T280[Amplimo 28013] --> Plac[Placid HD-BP] --> M[Mercury]
+    B --- M
+  end
+  STACK -->|U.FL SCK LRCK SD GND| B
+```
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│  STREAMER CHASSIS                                                         │
+│  [ 9 V trafo ] → LT1075 5 V → Q3 J3 → Pi 3B                               │
+│  [ 3.3 V clean ] → Q3 J5                     not from the LT1075          │
+│  [ Pi 3B + FifoPi Q3 on the 40-pin GPIO ]                                 │
+│       U.FL  J8 SCK   J9 LRCK   J10 SD   shields GND  →  DAC               │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  DAC CHASSIS                                                              │
+│  [ 28013 ] → Placid → Mercury       [ 18011 ] → Centaur → Buffalo VD     │
+│  U.FL in → DCK   D1   D2   GND          MCLK from Q3 left open            │
+│  [ Buffalo on Mercury — center ]                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
 ## UTS vs GPIO
 
 **UTS** is between **Ian Canada boards**, not Pi → FifoPi. **Pi 3B + Q3** = **40-pin GPIO** (stack or ≤15 cm ribbon). **Q3 → Buffalo** = **U.FL** (**J8–J10**), not UTS.

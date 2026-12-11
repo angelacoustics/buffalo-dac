@@ -25,6 +25,45 @@
 <p>← <a href="../index.html">Home</a> · <a href="../inputs.html">S/PDIF &amp; USB</a> · <a href="ian-canada-usb.html">Ian Canada Q7 + USB</a> · <a href="../pi-streamer.html">Pi streamer</a> · <a href="dip-switches.html">DIP switches</a></p>
 <p><strong>Ian Canada manual (v3.2, Sep 2020):</strong> <a href="../IanCanada-FifoPi-Q3-Ultimate-Manual-V3.2.pdf">FifoPi Q3 Ultimate PDF</a> · <a href="../IanCanada-FifoPi-Comparison.pdf">FifoPi comparison PDF</a> · <a href="https://github.com/iancanada/DocumentDownload/tree/master/FifoPi/FifoPiQ3">GitHub source</a></p>
 <hr>
+<h2>Build</h2>
+<p>Q3 stays in the <strong>streamer</strong> box, stacked on the Pi. The DAC box is Buffalo and Mercury only. <strong>J5</strong> is a separate clean 3.3 V rail — not the LT1075 that feeds <strong>J3</strong>.</p>
+<div class="mermaid">flowchart TB
+  Pi[Pi 3B I2S]
+  Q3[FifoPi Q3 on GPIO]
+  BUF[Buffalo DCK D1 D2 GND]
+  Pi -->|40-pin GPIO| Q3
+  Q3 -->|U.FL J8 J9 J10| BUF
+</div>
+<div class="mermaid">flowchart TB
+  subgraph streamerBox [Streamer housing]
+    TX[9V trafo] --> BUCK[LT1075 5V dirty] --> J3[Q3 J3]
+    CLN[3.3V clean] --> J5[Q3 J5]
+    J3 --> STACK[Pi 3B plus Q3 on GPIO]
+    J5 --> STACK
+  end
+  subgraph dacBox [DAC housing]
+    T180[Amplimo 18011] --> Cen[Centaur] --> B[Buffalo]
+    T280[Amplimo 28013] --> Plac[Placid HD-BP] --> M[Mercury]
+    B --- M
+  end
+  STACK -->|U.FL SCK LRCK SD GND| B
+</div>
+<pre><code>┌──────────────────────────────────────────────────────────────────────────┐
+│  STREAMER CHASSIS                                                         │
+│  [ 9 V trafo ] → LT1075 5 V → Q3 J3 → Pi 3B                               │
+│  [ 3.3 V clean ] → Q3 J5                     not from the LT1075          │
+│  [ Pi 3B + FifoPi Q3 on the 40-pin GPIO ]                                 │
+│       U.FL  J8 SCK   J9 LRCK   J10 SD   shields GND  →  DAC               │
+└──────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  DAC CHASSIS                                                              │
+│  [ 28013 ] → Placid → Mercury       [ 18011 ] → Centaur → Buffalo VD     │
+│  U.FL in → DCK   D1   D2   GND          MCLK from Q3 left open            │
+│  [ Buffalo on Mercury — center ]                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr>
 <h2>UTS vs GPIO</h2>
 <p><strong>UTS</strong> is between <strong>Ian Canada boards</strong>, not Pi → FifoPi. <strong>Pi 3B + Q3</strong> = <strong>40-pin GPIO</strong> (stack or ≤15 cm ribbon). <strong>Q3 → Buffalo</strong> = <strong>U.FL</strong> (<strong>J8–J10</strong>), not UTS.</p>
 <table>
